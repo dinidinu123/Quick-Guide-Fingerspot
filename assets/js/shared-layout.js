@@ -28,7 +28,9 @@
   var oldHeader =
     document.querySelector(".guide-top") ||
     document.querySelector("body > .no-print.sticky") ||
-    document.querySelector(".no-print.sticky");
+    document.querySelector(".no-print.sticky") ||
+    document.querySelector("body > .topbar") ||
+    document.querySelector(".topbar");
 
   if (!main || !oldHeader) {
     console.error("Shared guide layout could not find the page header or main content.");
@@ -39,23 +41,25 @@
   var logoImage = oldHeader.querySelector("img");
   var titleNode =
     oldHeader.querySelector(".guide-page-name") ||
+    oldHeader.querySelector(".brand-lockup strong") ||
     oldHeader.querySelector(".text-sm.font-medium") ||
     oldHeader.querySelector(".text-sm.font-bold");
   var actions =
     oldHeader.querySelector(".guide-topbar-actions") ||
-    oldHeader.querySelector(".guide-toolbar");
+    oldHeader.querySelector(".guide-toolbar") ||
+    oldHeader.querySelector(".bundle-actions");
   var actionNodes = actions ? Array.from(actions.children) : [];
   var title = titleNode
     ? titleNode.textContent.replace(/\s+/g, " ").trim()
     : document.title;
 
-  var footer = Array.from(document.querySelectorAll("footer")).find(function (node) {
-    return (
-      !node.closest("dialog") &&
-      !node.closest(".document-view") &&
-      (node.classList.contains("site-footer") || node.parentElement === main)
-    );
+  var footers = Array.from(document.querySelectorAll("footer")).filter(function (node) {
+    return !node.closest("dialog") && !node.closest(".document-view");
   });
+  var footer =
+    footers.find(function (node) {
+      return node.classList.contains("site-footer") || node.parentElement === main;
+    }) || footers[0];
   var footerMarkup = footer ? footer.innerHTML : "";
 
   var oldDrawer = document.getElementById("drawer");
