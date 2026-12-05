@@ -1003,8 +1003,10 @@ article[id],section[id],div[id].flow-detail,div[id].branch-panel{scroll-margin-t
 <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"></path>
 </svg>
 </button>
+<script src="assets/js/shared-layout.js" data-page="bundling"></script>
 <script>
     (function () {
+      if (window.fingerspotSharedLayoutMounted) return;
       const voucherTab = document.getElementById('tab-voucher');
       const quotaTab = document.getElementById('tab-kuota');
       const voucherPanel = document.getElementById('flow-voucher');
@@ -1139,6 +1141,7 @@ article[id],section[id],div[id].flow-detail,div[id].branch-panel{scroll-margin-t
 </script>
 <script>
 (function () {
+ if (window.fingerspotSharedLayoutMounted) return;
  var drawer=document.getElementById('drawer');
  var overlay=document.getElementById('drawer-overlay');
  var toggle=document.getElementById('menu-toggle');

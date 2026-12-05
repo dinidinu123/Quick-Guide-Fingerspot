@@ -938,7 +938,7 @@
         </button>
 </div>
 <article class="document-paper" id="document-paper"></article>
-</section><script>
+</section><script src="assets/js/shared-layout.js" data-page="employee"></script><script>
 (() => {
   const byId = id => document.getElementById(id);
   const guide = document.querySelector('main');
@@ -1123,6 +1123,7 @@
 </script>
 <script>
   (function () {
+    if (window.fingerspotSharedLayoutMounted) return;
     var drawer = document.getElementById("drawer");
     var overlay = document.getElementById("drawer-overlay");
     var toggle = document.getElementById("menu-toggle");
