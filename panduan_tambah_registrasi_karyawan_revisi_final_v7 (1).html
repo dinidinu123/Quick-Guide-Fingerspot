@@ -629,6 +629,11 @@
   @media screen and (max-width:640px){#menu-toggle{top:12px;transform:none}}
   @media print{.drawer,.drawer-overlay,.menu-button{display:none!important}}
   @media(prefers-reduced-motion:reduce){.drawer,.drawer-overlay{transition:none}}
+  .guide-top-inner{max-width:none!important;width:100%;margin-left:0!important;margin-right:0!important}
+  @media screen and (min-width:1201px){
+    .guide-top-inner{padding-left:24px!important;padding-right:24px!important}
+    main.mx-auto>*{max-width:1152px;margin-left:auto;margin-right:auto}
+  }
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased">
