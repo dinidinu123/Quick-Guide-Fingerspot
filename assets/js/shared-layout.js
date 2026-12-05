@@ -38,7 +38,6 @@
   }
 
   var menuButton = oldHeader.querySelector("#menu-toggle");
-  var logoImage = oldHeader.querySelector("img");
   var titleNode =
     oldHeader.querySelector(".guide-page-name") ||
     oldHeader.querySelector(".brand-lockup strong") ||
@@ -95,14 +94,11 @@
   menuButton.setAttribute("aria-controls", "drawer");
   menuButton.setAttribute("aria-expanded", "false");
 
-  if (logoImage) {
-    logoLink.appendChild(logoImage);
-  } else {
-    var fallbackLogo = document.createElement("img");
-    fallbackLogo.src = "assets/images/fingerspot-logo.png";
-    fallbackLogo.alt = "Fingerspot.io";
-    logoLink.appendChild(fallbackLogo);
-  }
+  var logoImage = document.createElement("img");
+  logoImage.className = "brand-logo";
+  logoImage.src = "assets/images/fingerspot-logo.png";
+  logoImage.alt = "Fingerspot.io";
+  logoLink.appendChild(logoImage);
 
   brand.append(menuButton, logoLink, pageTitle);
   actionNodes.forEach(function (node) {
