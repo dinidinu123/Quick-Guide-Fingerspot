@@ -6,20 +6,24 @@
       id: "umkm",
       href: "cara_mudah_aktivasi_paket_umkm_fingerspot_fix%20(1).html",
       label: "Aktivasi FREE Paket UMKM",
+      footerTitle: "Panduan Aktivasi FREE Paket UMKM Fingerspot.io",
     },
     {
       id: "bundling",
       href: "aktivasi_bundling_v2%20(2).html",
       label: "Aktivasi Paket Bundling",
+      footerTitle: "Panduan Aktivasi Paket Bundling Fingerspot.io",
     },
     {
       id: "employee",
       href: "panduan_tambah_registrasi_karyawan_revisi_final_v7%20(1).html",
       label: "Tambah & Registrasi Karyawan",
+      footerTitle: "Panduan Tambah / Registrasi Karyawan Fingerspot.io",
     },
   ];
 
-  if (!pages.some(function (page) { return page.id === currentPage; })) {
+  var pageConfig = pages.find(function (page) { return page.id === currentPage; });
+  if (!pageConfig) {
     console.error("Shared guide layout needs a valid data-page value.");
     return;
   }
@@ -59,7 +63,6 @@
     footers.find(function (node) {
       return node.classList.contains("site-footer") || node.parentElement === main;
     }) || footers[0];
-  var footerMarkup = footer ? footer.innerHTML : "";
 
   var oldDrawer = document.getElementById("drawer");
   var oldOverlay = document.getElementById("drawer-overlay");
@@ -144,11 +147,11 @@
 
   var sharedFooter = document.createElement("footer");
   sharedFooter.className = "guide-shared-footer";
-  if (footerMarkup) {
-    sharedFooter.innerHTML = footerMarkup;
-  } else {
-    sharedFooter.textContent = "Panduan pengguna Fingerspot.io";
-  }
+  sharedFooter.appendChild(document.createTextNode(pageConfig.footerTitle));
+  var footerNote = document.createElement("p");
+  footerNote.textContent =
+    "Tampilan dan fitur dapat berubah mengikuti pembaruan layanan Fingerspot.io.";
+  sharedFooter.appendChild(footerNote);
   if (footer) footer.remove();
   main.appendChild(sharedFooter);
 
@@ -206,7 +209,7 @@
     .guide-reference-notice-warning strong{color:#76551f}
     .guide-reference-art,.guide-reference-cover .employee-cover-art{display:flex;min-width:0;align-items:center;justify-content:center;padding:clamp(24px,4vw,42px);border-top:0;border-left:1px solid #e4edf4;background:#f4f8fb}
     .guide-reference-art img,.guide-reference-cover .employee-cover-art img{display:block;width:100%;max-width:470px;height:auto;max-height:500px;border:1px solid #e8edf2;border-radius:20px;background:#fff;object-fit:contain;box-shadow:0 12px 30px rgba(21,52,75,.08)}
-    .guide-shared-footer{max-width:1152px;margin:24px auto 0;padding:20px 24px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px;line-height:1.6;text-align:center}
+    .guide-shared-footer{max-width:1152px;margin:24px auto 0;padding:20px 24px;border-top:1px solid #e2e8f0;background:transparent;color:#64748b;font-size:12px;line-height:1.6;text-align:center}
     .guide-shared-footer p{margin:8px 0 0}
     body.guide-shared-drawer-open{overflow:hidden}
     @media screen and (min-width:1201px){
