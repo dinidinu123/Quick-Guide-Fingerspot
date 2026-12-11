@@ -26,6 +26,12 @@
       label: "Tambah Perangkat Absensi",
       footerTitle: "Panduan Tambah Perangkat Absensi Fingerspot.io",
     },
+    {
+      id: "warranty",
+      href: "panduan_aktivasi_garansi_explore_cetak.html",
+      label: "Aktivasi Garansi Perangkat",
+      footerTitle: "Panduan Aktivasi Garansi Perangkat Absensi Fingerspot.io",
+    },
   ];
 
   var pageConfig = pages.find(function (page) { return page.id === currentPage; });

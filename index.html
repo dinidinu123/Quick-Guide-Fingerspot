@@ -225,15 +225,6 @@ main>section,main>footer{flex-shrink:0}
  .hero-illustration{max-width:320px}
 }
 </style>
-<style id="guide-section-spacing">
-@media(min-width:1201px){
- #panduan{margin-top:-84px}
- #panduan>h2,#panduan>p{max-width:54%}
-}
-@media(max-width:1200px){
- #panduan{margin-top:4px}
-}
-</style>
 
 <style>
 @media(max-width:360px){
@@ -299,7 +290,7 @@ main>section,main>footer{flex-shrink:0}
 <footer>Pusat Panduan · Fingerspot.io</footer></main></div>
 <dialog id="vm"><button class="x" id="vx" aria-label="Tutup">×</button><div id="vp"></div></dialog>
 <script>
-const G=[{"href": "cara_mudah_aktivasi_paket_umkm_fingerspot_fix%20(1).html", "title": "Aktivasi FREE Paket UMKM", "desc": "Aktivasi bonus Paket UMKM dari pembelian perangkat Fingerspot di marketplace, mulai scan QR kemasan sampai paket aktif.", "tags": ["Aktivasi", "Paket UMKM"], "img": "assets/panduan/umkm.jpg", "steps": 15, "icon": "device"}, {"href": "aktivasi_bundling_v2%20(2).html", "title": "Aktivasi Paket Bundling", "desc": "Aktifkan perangkat absensi dengan voucher bundling dan mulai kelola absensi online di Fingerspot.io.", "tags": ["Aktivasi", "Paket Bundling"], "img": "assets/panduan/bundling.jpg", "steps": 8, "icon": "device"}, {"href": "panduan_tambah_registrasi_karyawan_revisi_final_v7%20(1).html", "title": "Tambah & Registrasi Karyawan", "desc": "Tambahkan karyawan di Fingerspot.io, lalu daftarkan wajah, sidik jari, atau kartu agar mereka bisa mulai absen di perangkat yang dipilih.", "tags": ["Karyawan", "Perangkat Absensi"], "img": "assets/panduan/karyawan.jpg", "steps": 6, "icon": "user"}, {"href": "panduan_tambah_perangkat_absensi_explore_cetak_v2.html", "title": "Tambah Perangkat Absensi", "desc": "Tambahkan perangkat absensi lewat menu Daftar Perangkat dan mulai kelola kehadiran secara online di Fingerspot.io.", "tags": ["Perangkat Absensi"], "steps": 9, "icon": "device"}];
+const G=[{"href": "cara_mudah_aktivasi_paket_umkm_fingerspot_fix%20(1).html", "title": "Aktivasi FREE Paket UMKM", "desc": "Aktivasi bonus Paket UMKM dari pembelian perangkat Fingerspot di marketplace, mulai scan QR kemasan sampai paket aktif.", "tags": ["Aktivasi", "Paket UMKM"], "img": "assets/panduan/umkm.jpg", "steps": 15, "icon": "device"}, {"href": "aktivasi_bundling_v2%20(2).html", "title": "Aktivasi Paket Bundling", "desc": "Aktifkan perangkat absensi dengan voucher bundling dan mulai kelola absensi online di Fingerspot.io.", "tags": ["Aktivasi", "Paket Bundling"], "img": "assets/panduan/bundling.jpg", "steps": 8, "icon": "device"}, {"href": "panduan_tambah_registrasi_karyawan_revisi_final_v7%20(1).html", "title": "Tambah & Registrasi Karyawan", "desc": "Tambahkan karyawan di Fingerspot.io, lalu daftarkan wajah, sidik jari, atau kartu agar mereka bisa mulai absen di perangkat yang dipilih.", "tags": ["Karyawan", "Perangkat Absensi"], "img": "assets/panduan/karyawan.jpg", "steps": 6, "icon": "user"}, {"href": "panduan_tambah_perangkat_absensi_explore_cetak_v2.html", "title": "Tambah Perangkat Absensi", "desc": "Tambahkan perangkat absensi, aktifkan garansi, lalu hubungkan perangkat ke Fingerspot.io hingga status koneksinya Online.", "tags": ["Perangkat Absensi"], "steps": 12, "icon": "device"}, {"href": "panduan_aktivasi_garansi_explore_cetak.html", "title": "Aktivasi Garansi Perangkat", "desc": "Aktifkan garansi perangkat absensi yang sudah terdaftar di Fingerspot.io melalui menu Daftar Perangkat.", "tags": ["Aktivasi", "Perangkat Absensi"], "steps": 8, "icon": "device"}];
 const IC={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',device:'<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 7v6M9 10h6"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
 const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -311,7 +302,7 @@ ui.sidebarList.innerHTML=L.length?L.map(g=>`<a href="${esc(g.href)}">${ic(g.icon
 $('#dn').textContent=G.length;rsl();ui.sidebarSearch.addEventListener('input',rsl);
 ui.dropdownButton.onclick=()=>{const o=ui.dropdown.classList.toggle('open');ui.dropdownButton.setAttribute('aria-expanded',o);if(o)playMotion(ui.dropdown,[{opacity:.8,translate:'0 -4px'},{opacity:1,translate:'0 0'}],{duration:200})};
 const guideGroups=[
- {title:'Aktivasi',description:'Panduan aktivasi paket layanan Fingerspot.io.',guides:G.filter(g=>g.tags.includes('Aktivasi'))},
+ {title:'Aktivasi',description:'Panduan aktivasi paket layanan dan garansi perangkat Fingerspot.io.',guides:G.filter(g=>g.tags.includes('Aktivasi'))},
  {title:'Perangkat & Karyawan',description:'Panduan menambahkan perangkat absensi serta menambahkan dan mendaftarkan karyawan.',guides:G.filter(g=>!g.tags.includes('Aktivasi'))}
 ];
 function draw({animate=true}={}){
