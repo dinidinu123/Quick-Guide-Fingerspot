@@ -1,0 +1,9 @@
+@media screen {
+  body {
+    background:
+      radial-gradient(ellipse at 8% 0%, #cee8f9 0%, transparent 66%)
+        0 0 / 100% 620px no-repeat,
+      linear-gradient(180deg, #dbeef8 0%, #edf5fa 68%, #f2f6fa 100%)
+        0 0 / 100% 620px no-repeat #f2f6fa !important;
+  }
+}
