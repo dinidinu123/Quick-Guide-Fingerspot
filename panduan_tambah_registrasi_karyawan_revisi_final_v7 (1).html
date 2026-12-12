@@ -637,7 +637,17 @@
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/css/shared-layout.css">
-<link rel="stylesheet" href="assets/css/guide-background.css"></head>
+<link rel="stylesheet" href="assets/css/guide-background.css">
+    <style>
+      @media screen {
+        html.guide-layout-loading body > .guide-top:not(.guide-shared-header),
+        html.guide-layout-loading body > #drawer:not(.guide-shared-sidebar) {
+          visibility: hidden !important;
+        }
+      }
+    </style>
+    <script>document.documentElement.classList.add("guide-layout-loading");</script>
+</head>
 <body class="bg-slate-100 text-slate-800 antialiased">
 <div class="no-print sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur guide-top">
 <button aria-label="Buka menu panduan" aria-controls="drawer" aria-expanded="false" class="menu-button no-print" id="menu-toggle" type="button">
@@ -940,7 +950,9 @@
         </button>
 </div>
 <article class="document-paper" id="document-paper"></article>
-</section><script src="assets/js/shared-layout.js" data-page="employee"></script><script>
+</section><script src="assets/js/shared-layout.js" data-page="employee"></script>
+<script>document.documentElement.classList.remove("guide-layout-loading");</script>
+<script>
 (() => {
   const byId = id => document.getElementById(id);
   const guide = document.querySelector('main');

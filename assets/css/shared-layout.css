@@ -24,6 +24,13 @@ body {
 .guide-shared-sidebar-brand svg{width:18px;height:18px}
 .guide-shared-nav{flex:1;min-height:0;overflow-y:auto;padding:0 14px 16px}
 .guide-shared-nav>div+div{margin-top:20px}
+.guide-shared-guide-list{margin-top:12px}
+.guide-shared-guide-list summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;padding:8px 10px;border-radius:8px;color:#5f6b76;font-size:12px;font-weight:800;letter-spacing:.08em;cursor:pointer;list-style:none}
+.guide-shared-guide-list summary:hover{background:#f6f8fa;color:#17212b}
+.guide-shared-guide-list summary::-webkit-details-marker{display:none}
+.guide-shared-guide-list summary:focus-visible{outline:2px solid #0369a1;outline-offset:-2px}
+.guide-shared-guide-list summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.guide-shared-guide-list[open] summary svg{transform:rotate(180deg)}
 .guide-shared-nav-label{margin:10px 10px 8px;color:#5f6b76;font-size:11px;font-weight:800;letter-spacing:.14em}
 .guide-shared-link{display:flex;min-height:44px;align-items:center;gap:10px;padding:9px 12px;border-left:3px solid transparent;border-radius:10px;color:#5f6b76;font-size:14px;line-height:1.5;text-decoration:none}
 .guide-shared-link svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -123,6 +130,9 @@ body.guide-shared-drawer-open{overflow:hidden}
 
 @media screen {
   main.mx-auto {
+    --guide-radius-cover: 24px;
+    --guide-radius-panel: 16px;
+    --guide-radius-detail: 12px;
     --guide-content-width: 1152px;
     padding: 24px 16px 48px;
   }
@@ -135,9 +145,24 @@ body.guide-shared-drawer-open{overflow:hidden}
     padding: 0;
     overflow: hidden;
     border: 1px solid #dfe7ee;
-    border-radius: 24px;
+    /* Some guides set an important radius on the print-page class. */
+    border-radius: var(--guide-radius-cover) !important;
     background: #fff;
     box-shadow: 0 12px 34px rgba(21, 52, 75, .045);
+  }
+
+  main.mx-auto :is(.quick-nav, .step-card, .completion-panel) {
+    border-radius: var(--guide-radius-panel) !important;
+  }
+
+  main.mx-auto .step-card :is(.screen-shell, .shot),
+  main.mx-auto .guide-reference-summary .benefit-item,
+  main.mx-auto .cover-summary .cover-summary-item {
+    border-radius: var(--guide-radius-detail) !important;
+  }
+
+  main.mx-auto :is(.guide-reference-art img, .cover-art-card) {
+    border-radius: var(--guide-radius-panel);
   }
 
   .guide-reference-grid,
@@ -250,9 +275,8 @@ body.guide-shared-drawer-open{overflow:hidden}
   }
 
   @media (max-width: 900px) {
-    .guide-reference-cover,
-    .hero.cover-layout {
-      border-radius: 18px;
+    main.mx-auto {
+      --guide-radius-cover: 18px;
     }
 
     .guide-reference-grid,

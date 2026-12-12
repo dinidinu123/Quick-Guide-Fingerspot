@@ -4,30 +4,49 @@
   var pages = [
     {
       id: "umkm",
+      menu: "Aktivasi Paket",
       href: "cara_mudah_aktivasi_paket_umkm_fingerspot_fix%20(1).html",
       label: "Aktivasi FREE Paket UMKM",
       footerTitle: "Panduan Aktivasi FREE Paket UMKM Fingerspot.io",
     },
     {
       id: "bundling",
+      menu: "Aktivasi Paket",
       href: "aktivasi_bundling_v2%20(2).html",
       label: "Aktivasi Paket Bundling",
       footerTitle: "Panduan Aktivasi Paket Bundling Fingerspot.io",
     },
     {
       id: "employee",
+      menu: "Karyawan",
       href: "panduan_tambah_registrasi_karyawan_revisi_final_v7%20(1).html",
       label: "Tambah & Registrasi Karyawan",
       footerTitle: "Panduan Tambah / Registrasi Karyawan Fingerspot.io",
     },
     {
+      id: "employee-device",
+      menu: "Karyawan",
+      href: "panduan_karyawan_dari_perangkat_absensi.html",
+      label: "Menambahkan Karyawan dari Perangkat Absensi",
+      footerTitle: "Panduan Menambahkan Karyawan dari Perangkat Absensi Fingerspot.io",
+    },
+    {
+      id: "employee-app",
+      menu: "Karyawan",
+      href: "panduan_karyawan_app_mobile_revisi_v8.html",
+      label: "Tambah Pengguna App Karyawan",
+      footerTitle: "Panduan Tambah Pengguna App Karyawan Fingerspot.io",
+    },
+    {
       id: "device",
+      menu: "Perangkat Absensi",
       href: "panduan_tambah_perangkat_absensi_explore_cetak_v2.html",
       label: "Tambah Perangkat Absensi",
       footerTitle: "Panduan Tambah Perangkat Absensi Fingerspot.io",
     },
     {
       id: "warranty",
+      menu: "Perangkat Absensi",
       href: "panduan_aktivasi_garansi_explore_cetak.html",
       label: "Aktivasi Garansi Perangkat",
       footerTitle: "Panduan Aktivasi Garansi Perangkat Absensi Fingerspot.io",
@@ -142,19 +161,22 @@
     '<nav id="drawer-nav" class="guide-shared-nav" aria-label="Navigasi panduan">' +
     '<div><p class="guide-shared-nav-label">MENU</p>' +
     '<a class="guide-shared-link" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"></path></svg>Beranda</a></div>' +
-    '<div><p class="guide-shared-nav-label">PANDUAN</p>' +
-    pages.map(function (page) {
-      var active = page.id === currentPage;
-      return (
-        '<a class="guide-shared-link"' +
-        (active ? ' aria-current="page"' : "") +
-        ' href="' + page.href + '">' +
-        '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"></path></svg>' +
-        page.label +
-        "</a>"
-      );
-    }).join("") +
-    "</div></nav>";
+    Array.from(new Set(pages.map(function (page) { return page.menu; }))).map(function (menu) {
+      return '<details class="guide-shared-guide-list"><summary>' + menu +
+        '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>' +
+        '</summary>' +
+        pages.filter(function (page) { return page.menu === menu; }).map(function (page) {
+          var active = page.id === currentPage;
+          return (
+            '<a class="guide-shared-link"' +
+            (active ? ' aria-current="page"' : "") +
+            ' href="' + page.href + '">' +
+            '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"></path></svg>' +
+            page.label +
+            "</a>"
+          );
+        }).join("") + "</details>";
+    }).join("") + "</nav>";
   drawer.firstElementChild.prepend(logoLink.cloneNode(true));
 
   var sharedFooter = document.createElement("footer");
@@ -223,8 +245,11 @@
     if (event.key === "Escape") {
       setOpen(false, true);
     } else if (event.key === "Tab") {
-      var nodes = Array.from(drawer.querySelectorAll("a,button")).filter(
-        function (node) { return node.getClientRects().length; },
+      var nodes = Array.from(drawer.querySelectorAll("a,button,summary")).filter(
+        function (node) {
+          return node.getClientRects().length &&
+            (node.tagName === "SUMMARY" || !node.closest("details:not([open])"));
+        },
       );
       var first = nodes[0];
       var last = nodes[nodes.length - 1];
