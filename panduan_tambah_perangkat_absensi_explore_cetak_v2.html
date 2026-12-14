@@ -2181,7 +2181,7 @@ body.document-open .scroll-top-button {display:none}
 @media print{.document-paper .document-shots img{max-height:75mm}.document-paper .document-step{break-inside:avoid;page-break-inside:avoid}.document-paper .document-shots figure{break-inside:avoid}.document-paper .document-copy .note{break-inside:avoid}.document-paper .document-step h2{break-after:avoid}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=2">
+<link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
 <link rel="stylesheet" href="assets/css/guide-background.css">
 <style>
     .instruction p.related-guide {
@@ -2195,6 +2195,7 @@ body.document-open .scroll-top-button {display:none}
     }
 </style>
 
+<style>@media screen { body > #drawer, body > #drawer-overlay, #menu-toggle { display: none !important; } }</style>
 <style id="guide-standalone-css" media="not all">
 body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -2794,7 +2795,7 @@ body.guide-shared-drawer-open{overflow:hidden}
 </div>
 <article class="document-paper" id="document-paper"></article>
 </section>
-<script src="assets/js/shared-layout.js?v=3" data-page="device"></script>
+<script src="assets/js/shared-layout.js?v=4" data-page="device"></script>
 <script>
 (() => {
  const $=id=>document.getElementById(id), guide=document.querySelector('main'), toolbar=document.querySelector('.guide-shared-header');

@@ -526,9 +526,10 @@
 .step-explore { margin-top: 12px; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=2">
+<link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
 <link rel="stylesheet" href="assets/css/guide-background.css">
 
+<style>@media screen { body > #drawer, body > #drawer-overlay, #menu-toggle { display: none !important; } }</style>
 <style id="guide-standalone-css" media="not all">
 body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -1127,7 +1128,7 @@ body.guide-shared-drawer-open{overflow:hidden}
 </div>
 <article class="document-paper" id="document-paper"></article>
 </section>
-<script src="assets/js/shared-layout.js?v=3" data-page="employee-app"></script>
+<script src="assets/js/shared-layout.js?v=4" data-page="employee-app"></script>
 <script>
 (() => {
  const $=id=>document.getElementById(id), guide=document.querySelector('main'), toolbar=document.querySelector('.guide-shared-header');

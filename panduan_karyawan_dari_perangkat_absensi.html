@@ -2389,7 +2389,7 @@ main .step-card .step-explore {display:inline-block;width:fit-content;max-width:
   }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=2">
+<link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
 <link rel="stylesheet" href="assets/css/guide-background.css">
 <style>
 @media screen {
@@ -2407,6 +2407,7 @@ main .step-card .step-explore {display:inline-block;width:fit-content;max-width:
 }
 </style>
 
+<style>@media screen { body > #drawer, body > #drawer-overlay, #menu-toggle { display: none !important; } }</style>
 <style id="guide-standalone-css" media="not all">
 body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -3093,7 +3094,7 @@ body.guide-shared-drawer-open{overflow:hidden}
     </dialog>
     
   <div class="document-print" id="document-print" hidden></div>
-  <script src="assets/js/shared-layout.js?v=3" data-page="employee-device"></script>
+  <script src="assets/js/shared-layout.js?v=4" data-page="employee-device"></script>
   <script>(() => {
   const get = (id) => document.getElementById(id);
   const steps = Array.from(document.querySelectorAll('.step-list .step-card'));

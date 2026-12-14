@@ -298,7 +298,7 @@ const ui={search:$('#q'),sidebar:$('#sb'),burger:$('#bg'),backdrop:$('#menu-back
 let cards=[],chipButtons=[];
 const tags=['Semua',...new Set(G.flatMap(g=>g.tags))];let tag='Semua';
 const rsl=()=>{const k=ui.sidebarSearch.value.trim().toLowerCase(),L=G.filter(g=>g.title.toLowerCase().includes(k));
-ui.sidebarList.innerHTML=L.length?L.map(g=>`<a href="${esc(g.href)}">${ic(g.icon)}<span>${esc(g.title)}</span></a>`).join(''):'<div class="dz">Tidak ditemukan</div>'};
+ui.sidebarList.innerHTML=L.length?L.map(g=>`<a href="quick-guide.html?guide=${encodeURIComponent(g.href)}">${ic(g.icon)}<span>${esc(g.title)}</span></a>`).join(''):'<div class="dz">Tidak ditemukan</div>'};
 $('#dn').textContent=G.length;rsl();ui.sidebarSearch.addEventListener('input',rsl);
 ui.dropdownButton.onclick=()=>{const o=ui.dropdown.classList.toggle('open');ui.dropdownButton.setAttribute('aria-expanded',o);if(o)playMotion(ui.dropdown,[{opacity:.8,translate:'0 -4px'},{opacity:1,translate:'0 0'}],{duration:200})};
 const guideGroups=[{"title": "Aktivasi Paket", "description": "Aktifkan paket layanan Fingerspot.io."}, {"title": "Karyawan", "description": "Kelola data karyawan, registrasi absensi, dan akses aplikasi mobile."}, {"title": "Perangkat Absensi", "description": "Tambahkan perangkat absensi dan aktifkan garansinya."}].map(group=>({...group,guides:G.filter(g=>g.menu===group.title)}));
@@ -317,7 +317,7 @@ function draw({animate=true}={}){
  if(!ui.grid.children.length){
   ui.grid.innerHTML=guideGroups.map((group,index)=>`<section class="guide-group" aria-labelledby="guide-group-${index}">
    <div class="guide-group-heading"><div><h3 id="guide-group-${index}">${esc(group.title)}</h3><p>${esc(group.description)}</p></div><span class="group-count"></span></div>
-   <div class="guide-rows">${group.guides.map(g=>`<a class="guide-row" data-guide="${G.indexOf(g)}" href="${esc(g.href)}">
+   <div class="guide-rows">${group.guides.map(g=>`<a class="guide-row" data-guide="${G.indexOf(g)}" href="quick-guide.html?guide=${encodeURIComponent(g.href)}">
     <span class="guide-number" aria-hidden="true"></span>
     <span class="guide-copy"><h4>${esc(g.title)}</h4><span>${esc(g.desc)}</span></span>
     <svg class="guide-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>

@@ -478,3 +478,11 @@ body.guide-shared-drawer-open{overflow:hidden}
     }
   }
 }
+
+@media screen {
+  html.guide-content-only main.mx-auto {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-inline: auto !important;
+  }
+}
