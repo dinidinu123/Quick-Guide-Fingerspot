@@ -305,6 +305,16 @@ main>section,main>footer{flex-shrink:0}
   .contact p { color: var(--mut); }
   .contact a { background: #076ac0; color: #fff; }
 
+  @media (min-width: 701px) {
+    .top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: clamp(10px, 2vw, 24px);
+      padding-inline: max(clamp(18px, 4vw, 56px), calc((100% - 1208px) / 2));
+    }
+    .landing-nav { margin-inline: 0; }
+    .top .search { justify-self: end; width: min(100%, 300px); }
+  }
   @media (max-width: 700px) {
     :root { --header-height: 98px; }
     .top { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 44px 34px; gap: 4px 12px; padding: 6px 14px; }
