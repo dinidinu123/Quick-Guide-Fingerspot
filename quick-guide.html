@@ -6,27 +6,39 @@
 <title>Pusat Panduan Fingerspot.io</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+DQogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjZmZmIi8+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggLTcuNikgc2NhbGUoMS44KSI+DQogICAgPHBhdGggZmlsbD0iIzA4YTVkOSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTMgN0gyNFYxOEMyNCAyNC4xIDE5LjEgMjkgMTMgMjlTMiAyNC4xIDIgMTggNi45IDcgMTMgN1pNMTMgMTIuNUE1LjUgNS41IDAgMSAwIDEzIDIzLjUgNS41IDUuNSAwIDEgMCAxMyAxMi41WiIvPg0KICAgIDxwYXRoIGZpbGw9IiM2MTcyN2EiIGQ9Ik0yNCAyNlYyNy41QzI0IDMzLjEgMTkuNSAzNyAxMyAzNyA5LjUgMzcgNi4zIDM2IDMuOCAzNEw2LjIgMjkuN0M4LjEgMzEuMyAxMC40IDMyIDEzIDMyIDE4LjIgMzIgMjEuNyAyOS45IDI0IDI2WiIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" type="image/svg+xml"/>
 <link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
+  :root { --shell-header-height: 56px; }
   * { box-sizing: border-box; }
-  body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 260px minmax(0, 1fr); background: #f5f8fc; color: #172338; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); background: #f5f8fc; color: #172338; }
   .shell-sidebar { min-height: 0; display: flex; flex-direction: column; padding-top: 18px; background: #fff; border-right: 1px solid #dde4ea; }
   .shell-sidebar nav { overscroll-behavior: contain; }
+  .shell-sidebar .shell-home { padding-inline: 10px; border-left: 0; color: #263b52; font-weight: 700; }
+  .shell-home svg { color: #07549f; stroke-linecap: round; stroke-linejoin: round; }
+  .shell-home + .guide-shared-nav-label { padding-top: 14px; border-top: 1px solid #dde4ea; }
+  .shell-sidebar .guide-shared-nav-label { margin: 14px 10px 8px; }
+  .shell-sidebar .guide-shared-guide-list { margin-top: 4px; }
+  .shell-sidebar .guide-shared-guide-list summary { min-height: 42px; font-size: 14px; letter-spacing: 0; color: #263b52; }
+  .shell-sidebar .guide-shared-guide-list[open] summary { color: #07549f; }
+  .shell-sidebar details .guide-shared-link { margin-left: 10px; padding-left: 14px; border-left: 2px solid #e4edf5; border-radius: 0 8px 8px 0; }
+  .shell-sidebar details .guide-shared-link[aria-current="page"] { border-left-color: #1687dc; }
   .shell-menu, .shell-backdrop { display: none; }
   #guide-frame { display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
   @media (max-width: 900px) {
     body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .shell-menu { display: block; justify-self: start; min-height: 44px; padding: 8px 16px; border: 0; background: transparent; color: #07549f; font: 700 14px system-ui; cursor: pointer; }
-    .shell-sidebar { position: fixed; z-index: 2; inset: 44px auto 0 0; width: min(280px, 85vw); visibility: hidden; transform: translateX(-100%); }
+    .shell-menu { display: grid; place-items: center; width: 44px; margin: 6px 12px; min-height: 44px; border: 0; border-radius: 8px; background: #eef5fc; color: #07549f; font-size: 20px; cursor: pointer; }
+    .shell-sidebar { position: fixed; z-index: 2; inset: var(--shell-header-height) auto 0 0; width: min(280px, 85vw); visibility: hidden; transform: translateX(-100%); }
     .shell-sidebar.open { visibility: visible; transform: none; }
-    .shell-backdrop:not([hidden]) { display: block; position: fixed; z-index: 1; inset: 44px 0 0; border: 0; background: #17233866; }
+    .shell-backdrop:not([hidden]) { display: block; position: fixed; z-index: 1; inset: var(--shell-header-height) 0 0; border: 0; background: #17233866; }
   }
 </style>
 </head>
 <body>
-<button class="shell-menu" type="button" aria-expanded="false" aria-controls="guide-sidebar">☰ Menu panduan</button>
+<button class="shell-menu" type="button" aria-label="Menu panduan" aria-expanded="false" aria-controls="guide-sidebar">☰</button>
 <aside class="shell-sidebar" id="guide-sidebar">
   <nav class="guide-shared-nav" aria-label="Menu panduan">
-    <a class="guide-shared-link" href="index.html">Beranda</a>
+    <a class="guide-shared-link shell-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/></svg>Beranda</a>
+    <p class="guide-shared-nav-label">DAFTAR PANDUAN</p>
     <details class="guide-shared-guide-list"><summary>Aktivasi Paket<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="cara_mudah_aktivasi_paket_umkm_fingerspot_fix%20(1).html">Aktivasi FREE Paket UMKM</a><a class="guide-shared-link" href="aktivasi_bundling_v2%20(2).html">Aktivasi Paket Bundling</a></details>
 <details class="guide-shared-guide-list"><summary>Karyawan<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="panduan_tambah_registrasi_karyawan_revisi_final_v7%20(1).html">Tambah &amp; Registrasi Karyawan</a><a class="guide-shared-link" href="panduan_karyawan_dari_perangkat_absensi.html">Menambahkan Karyawan dari Perangkat Absensi</a><a class="guide-shared-link" href="panduan_karyawan_app_mobile_revisi_v8.html">Tambah Pengguna App Karyawan</a></details>
 <details class="guide-shared-guide-list"><summary>Perangkat Absensi<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="panduan_tambah_perangkat_absensi_explore_cetak_v2.html">Tambah Perangkat Absensi</a><a class="guide-shared-link" href="panduan_aktivasi_garansi_explore_cetak.html">Aktivasi Garansi Perangkat</a></details>
