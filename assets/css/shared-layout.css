@@ -326,6 +326,7 @@ body.guide-shared-drawer-open{overflow:hidden}
 
   #explore[open] {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
 
@@ -335,7 +336,10 @@ body.guide-shared-drawer-open{overflow:hidden}
   }
 
   #explore :is(.explore-head, .explore-body, .explore-foot) {
+    box-sizing: border-box;
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
     padding: 16px clamp(12px, 3vw, 24px);
   }
 
@@ -433,6 +437,8 @@ body.guide-shared-drawer-open{overflow:hidden}
 
   #explore .guide-select {
     width: 100%;
+    max-width: 100%;
+    text-overflow: ellipsis;
     font-size: 16px;
   }
 
