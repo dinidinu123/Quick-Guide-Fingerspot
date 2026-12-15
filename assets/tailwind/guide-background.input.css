@@ -1,0 +1,5 @@
+@media screen {
+  body {
+    @apply [background:radial-gradient(ellipse_at_8%_0%,_#cee8f9_0%,_transparent_66%)_________0_0_/_100%_620px_no-repeat,_______linear-gradient(180deg,_#dbeef8_0%,_#edf5fa_68%,_#f2f6fa_100%)_________0_0_/_100%_620px_no-repeat_#f2f6fa]!;
+  }
+}

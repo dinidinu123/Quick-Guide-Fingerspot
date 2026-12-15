@@ -154,11 +154,14 @@
   headerInner.className = "guide-shared-header-inner";
   var brand = document.createElement("div");
   brand.className = "guide-shared-brand";
-  var logoLink = document.createElement("a");
+  var standalone = location.protocol === "file:";
+  var logoLink = document.createElement(standalone ? "span" : "a");
   logoLink.className = "guide-shared-logo";
-  logoLink.href = "index.html";
-  logoLink.target = "_top";
-  logoLink.setAttribute("aria-label", "Beranda Panduan Fingerspot.io");
+  if (!standalone) {
+    logoLink.href = "index.html";
+    logoLink.target = "_top";
+    logoLink.setAttribute("aria-label", "Beranda Panduan Fingerspot.io");
+  }
   var pageTitle = document.createElement("span");
   pageTitle.className = "guide-shared-title";
   pageTitle.textContent = title;

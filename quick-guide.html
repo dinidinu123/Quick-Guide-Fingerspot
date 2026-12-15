@@ -5,51 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pusat Panduan Fingerspot.io</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+DQogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjEyIiBmaWxsPSIjZmZmIi8+DQogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggLTcuNikgc2NhbGUoMS44KSI+DQogICAgPHBhdGggZmlsbD0iIzA4YTVkOSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTMgN0gyNFYxOEMyNCAyNC4xIDE5LjEgMjkgMTMgMjlTMiAyNC4xIDIgMTggNi45IDcgMTMgN1pNMTMgMTIuNUE1LjUgNS41IDAgMSAwIDEzIDIzLjUgNS41IDUuNSAwIDEgMCAxMyAxMi41WiIvPg0KICAgIDxwYXRoIGZpbGw9IiM2MTcyN2EiIGQ9Ik0yNCAyNlYyNy41QzI0IDMzLjEgMTkuNSAzNyAxMyAzNyA5LjUgMzcgNi4zIDM2IDMuOCAzNEw2LjIgMjkuN0M4LjEgMzEuMyAxMC40IDMyIDEzIDMyIDE4LjIgMzIgMjEuNyAyOS45IDI0IDI2WiIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" type="image/svg+xml"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=4">
+<link rel="stylesheet" href="assets/css/quick-guide-tailwind.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet"/>
-<style>
-  :root { --shell-header-height: 56px; }
-  * { box-sizing: border-box; }
-  body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); background: #f5f8fc; color: #172338; }
-  .shell-sidebar { min-height: 0; display: flex; flex-direction: column; padding-top: 18px; background: #fff; border-right: 1px solid #dde4ea; }
-  .shell-sidebar nav { overscroll-behavior: contain; }
-  .shell-sidebar .shell-home { padding-inline: 10px; border-left: 0; color: #263b52; font-weight: 700; }
-  .shell-home svg { color: #07549f; stroke-linecap: round; stroke-linejoin: round; }
-  .shell-home + .guide-shared-nav-label { padding-top: 14px; border-top: 1px solid #dde4ea; }
-  .shell-sidebar .guide-shared-nav-label { margin: 14px 10px 8px; }
-  .shell-sidebar .guide-shared-guide-list { margin-top: 4px; }
-  .shell-sidebar .guide-shared-guide-list summary { min-height: 42px; font-size: 14px; letter-spacing: 0; color: #263b52; }
-  .shell-sidebar .guide-shared-guide-list[open] summary { color: #07549f; }
-  .shell-sidebar details .guide-shared-link { margin-left: 10px; padding-left: 14px; border-left: 2px solid #e4edf5; border-radius: 0 8px 8px 0; }
-  .shell-sidebar details .guide-shared-link[aria-current="page"] { border-left-color: #1687dc; }
-  .shell-menu, .shell-backdrop { display: none; }
-  #guide-frame { display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
-  @media (max-width: 900px) {
-    body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-    .shell-menu { display: grid; place-items: center; width: 44px; margin: 6px 12px; min-height: 44px; border: 0; border-radius: 8px; background: #eef5fc; color: #07549f; font-size: 20px; cursor: pointer; }
-    .shell-sidebar { position: fixed; z-index: 2; inset: var(--shell-header-height) auto 0 0; width: min(280px, 85vw); visibility: hidden; transform: translateX(-100%); }
-    .shell-sidebar.open { visibility: visible; transform: none; }
-    .shell-backdrop:not([hidden]) { display: block; position: fixed; z-index: 1; inset: var(--shell-header-height) 0 0; border: 0; background: #17233866; }
-  }
-</style>
 </head>
-<body>
-<button class="shell-menu" type="button" aria-label="Menu panduan" aria-expanded="false" aria-controls="guide-sidebar">☰</button>
-<aside class="shell-sidebar" id="guide-sidebar">
-  <nav class="guide-shared-nav" aria-label="Menu panduan">
-    <a class="guide-shared-link shell-home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/></svg>Beranda</a>
-    <p class="guide-shared-nav-label">DAFTAR PANDUAN</p>
-    <details class="guide-shared-guide-list"><summary>Aktivasi Paket<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="aktivasi-free-paket-umkm.html">Aktivasi FREE Paket UMKM</a><a class="guide-shared-link" href="aktivasi-paket-bundling.html">Aktivasi Paket Bundling</a></details>
-<details class="guide-shared-guide-list"><summary>Karyawan<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="tambah-dan-registrasi-karyawan.html">Tambah &amp; Registrasi Karyawan</a><a class="guide-shared-link" href="tambah-karyawan-dari-perangkat-absensi.html">Tambah Karyawan dari Perangkat Absensi</a><a class="guide-shared-link" href="tambah-pengguna-app-karyawan.html">Tambah Pengguna App Karyawan</a></details>
-<details class="guide-shared-guide-list"><summary>Perangkat Absensi<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="tambah-perangkat-absensi.html">Tambah Perangkat Absensi</a><a class="guide-shared-link" href="aktivasi-garansi-perangkat.html">Aktivasi Garansi Perangkat</a></details>
-<details class="guide-shared-guide-list"><summary>Absensi<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="membuat-jadwal-kerja.html">Membuat Jadwal Kerja</a><a class="guide-shared-link" href="melihat-data-absensi-dari-perangkat.html">Melihat Data Absensi dari Perangkat</a><a class="guide-shared-link" href="melihat-data-absensi-gps.html">Melihat Data Absensi GPS</a></details>
-<details class="guide-shared-guide-list"><summary>Laporan<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="guide-shared-link" href="laporan-tidak-absensi.html">Laporan Tidak Absensi</a><a class="guide-shared-link" href="laporan-karyawan-belum-registrasi.html">Laporan Karyawan Belum Registrasi</a><a class="guide-shared-link" href="laporan-kehadiran.html">Laporan Kehadiran</a><a class="guide-shared-link" href="laporan-detail-kehadiran.html">Laporan Detail Kehadiran</a></details>
+<body class="m-0 grid h-dvh grid-cols-[272px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] bg-[#f5f8fc] font-[Inter,system-ui,sans-serif] text-[#172338] max-[900px]:grid-cols-1 max-[900px]:grid-rows-[auto_minmax(0,1fr)]">
+<button class="shell-menu hidden max-[900px]:mx-3 max-[900px]:my-1.5 max-[900px]:grid max-[900px]:size-11 max-[900px]:place-items-center rounded-lg bg-[#eef5fc] text-xl text-blue-700 cursor-pointer" type="button" aria-label="Menu panduan" aria-expanded="false" aria-controls="guide-sidebar">☰</button>
+<aside class="shell-sidebar flex min-h-0 flex-col border-r border-[#dde4ea] bg-white pt-[18px] max-[900px]:fixed max-[900px]:z-20 max-[900px]:bottom-0 max-[900px]:top-14 max-[900px]:left-0 max-[900px]:w-[min(280px,85vw)] max-[900px]:invisible max-[900px]:-translate-x-full max-[900px]:data-[open=true]:visible max-[900px]:data-[open=true]:translate-x-0" id="guide-sidebar">
+  <nav class="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 pb-4" aria-label="Menu panduan">
+    <a class="flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 text-sm font-bold text-[#263b52] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-700 [&>svg]:size-[18px] [&>svg]:fill-none [&>svg]:stroke-[#07549f] [&>svg]:[stroke-width:1.7] [&>svg]:[stroke-linejoin:round]" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9h-6v-6H9v6H3z"/></svg>Beranda</a>
+    <p class="mx-2.5 mt-3.5 mb-2 border-t border-[#dde4ea] pt-3.5 text-[11px] font-extrabold tracking-[.14em] text-[#5f6b76]">DAFTAR PANDUAN</p>
+    <details class="group mt-1"><summary class="flex min-h-[42px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-extrabold text-[#263b52] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-700 group-open:text-blue-700 [&::-webkit-details-marker]:hidden [&>svg]:size-4 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:[stroke-width:2] group-open:[&>svg]:rotate-180">Aktivasi Paket<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="aktivasi-free-paket-umkm.html">Aktivasi FREE Paket UMKM</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="aktivasi-paket-bundling.html">Aktivasi Paket Bundling</a></details>
+<details class="group mt-1"><summary class="flex min-h-[42px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-extrabold text-[#263b52] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-700 group-open:text-blue-700 [&::-webkit-details-marker]:hidden [&>svg]:size-4 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:[stroke-width:2] group-open:[&>svg]:rotate-180">Karyawan<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="tambah-dan-registrasi-karyawan.html">Tambah &amp; Registrasi Karyawan</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="tambah-karyawan-dari-perangkat-absensi.html">Tambah Karyawan dari Perangkat Absensi</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="tambah-pengguna-app-karyawan.html">Tambah Pengguna App Karyawan</a></details>
+<details class="group mt-1"><summary class="flex min-h-[42px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-extrabold text-[#263b52] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-700 group-open:text-blue-700 [&::-webkit-details-marker]:hidden [&>svg]:size-4 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:[stroke-width:2] group-open:[&>svg]:rotate-180">Perangkat Absensi<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="tambah-perangkat-absensi.html">Tambah Perangkat Absensi</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="aktivasi-garansi-perangkat.html">Aktivasi Garansi Perangkat</a></details>
+<details class="group mt-1"><summary class="flex min-h-[42px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-extrabold text-[#263b52] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-700 group-open:text-blue-700 [&::-webkit-details-marker]:hidden [&>svg]:size-4 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:[stroke-width:2] group-open:[&>svg]:rotate-180">Absensi<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="membuat-jadwal-kerja.html">Membuat Jadwal Kerja</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="melihat-data-absensi-dari-perangkat.html">Melihat Data Absensi dari Perangkat</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="melihat-data-absensi-gps.html">Melihat Data Absensi GPS</a></details>
+<details class="group mt-1"><summary class="flex min-h-[42px] cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-extrabold text-[#263b52] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-blue-700 group-open:text-blue-700 [&::-webkit-details-marker]:hidden [&>svg]:size-4 [&>svg]:fill-none [&>svg]:stroke-current [&>svg]:[stroke-width:2] group-open:[&>svg]:rotate-180">Laporan<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="laporan-tidak-absensi.html">Laporan Tidak Absensi</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="laporan-karyawan-belum-registrasi.html">Laporan Karyawan Belum Registrasi</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="laporan-kehadiran.html">Laporan Kehadiran</a><a class="ml-2.5 flex min-h-11 items-center rounded-r-lg border-l-2 border-[#e4edf5] py-2 pr-2 pl-3.5 text-sm leading-normal text-[#5f6b76] hover:bg-slate-50 hover:text-[#17212b] focus-visible:outline-2 focus-visible:outline-blue-700 aria-[current=page]:border-[#1687dc] aria-[current=page]:bg-sky-50 aria-[current=page]:font-bold aria-[current=page]:text-blue-700" href="laporan-detail-kehadiran.html">Laporan Detail Kehadiran</a></details>
+    <a id="download-guide" class="mt-5 block rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-700" download>Unduh panduan ini</a>
   </nav>
 </aside>
-<button class="shell-backdrop" type="button" aria-label="Tutup menu panduan" hidden></button>
-<iframe id="guide-frame" title="Isi Quick Guide"></iframe>
+<button class="shell-backdrop hidden max-[900px]:[&:not([hidden])]:block fixed z-10 inset-x-0 top-14 bottom-0 bg-[#17233866]" type="button" aria-label="Tutup menu panduan" hidden></button>
+<iframe class="block h-full min-h-0 w-full border-0" id="guide-frame" title="Isi Quick Guide"></iframe>
 <script>
   const frame = document.querySelector('#guide-frame');
+  const download = document.querySelector('#download-guide');
   const sidebar = document.querySelector('#guide-sidebar');
   const toggle = document.querySelector('.shell-menu');
   const backdrop = document.querySelector('.shell-backdrop');
@@ -58,7 +35,7 @@
   let active;
 
   function setMenu(open) {
-    sidebar.classList.toggle('open', open);
+    sidebar.dataset.open = String(open);
     toggle.setAttribute('aria-expanded', String(open));
     backdrop.hidden = !open;
   }
@@ -72,6 +49,8 @@
     link.closest('details').open = true;
     document.title = link.textContent + ' · Pusat Panduan Fingerspot.io';
     frame.title = link.textContent;
+    download.href = href;
+    download.download = decodeURIComponent(href);
     if (push) history.pushState(null, '', '?guide=' + encodeURIComponent(href));
     if (location.protocol === 'file:' || !frame.getAttribute('src')) {
       frame.src = href;
@@ -101,10 +80,10 @@
       if (routes.has(href)) followGuide(event, href);
     });
   });
-  toggle.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  toggle.addEventListener('click', () => setMenu(sidebar.dataset.open !== 'true'));
   backdrop.addEventListener('click', () => { setMenu(false); toggle.focus(); });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+    if (event.key === 'Escape' && sidebar.dataset.open === 'true') {
       setMenu(false);
       toggle.focus();
     }
