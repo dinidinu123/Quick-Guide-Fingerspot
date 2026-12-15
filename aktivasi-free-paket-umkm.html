@@ -1587,6 +1587,13 @@
       .wage-plan-shots figure {
         margin: 0;
       }
+      .wage-plan-shots figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 8 / 5;
+        object-fit: contain;
+      }
       .wage-plan-shots figcaption {
         padding-top: 6px;
         font-size: 0.875rem;
@@ -2312,6 +2319,17 @@ body.guide-shared-drawer-open{overflow:hidden}
     document.getElementById("guide-standalone-css").media = "all";
   }
 </script>
+<style>
+  @media screen and (min-width: 700px) {
+    .guide-reference-cover .guide-reference-grid {
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    }
+    .guide-reference-cover .guide-reference-art {
+      border-top: 0;
+      border-left: 1px solid #e4edf4;
+    }
+  }
+</style>
 </head>
   <body class="bg-slate-100 text-slate-800 antialiased">
     <div class="guide-top no-print sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">

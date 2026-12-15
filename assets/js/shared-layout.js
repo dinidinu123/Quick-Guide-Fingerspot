@@ -51,6 +51,34 @@
       label: "Aktivasi Garansi Perangkat",
       footerTitle: "Panduan Aktivasi Garansi Perangkat Absensi Fingerspot.io",
     },
+    {
+      id: "schedule",
+      menu: "Absensi",
+      href: "membuat-jadwal-kerja.html",
+      label: "Membuat Jadwal Kerja",
+      footerTitle: "Panduan Membuat Jadwal Kerja Fingerspot.io",
+    },
+    {
+      id: "attendance",
+      menu: "Absensi",
+      href: "melihat-data-absensi-dari-perangkat.html",
+      label: "Melihat Data Absensi dari Perangkat",
+      footerTitle: "Panduan Melihat Data Absensi dari Perangkat Fingerspot.io",
+    },
+    {
+      id: "gps",
+      menu: "Absensi",
+      href: "melihat-data-absensi-gps.html",
+      label: "Melihat Data Absensi GPS",
+      footerTitle: "Panduan Melihat Data Absensi GPS Fingerspot.io",
+    },
+    {
+      id: "absence-report",
+      menu: "Laporan",
+      href: "laporan-tidak-absensi.html",
+      label: "Laporan Tidak Absensi",
+      footerTitle: "Panduan Laporan Tidak Absensi Fingerspot.io",
+    },
   ];
 
   var pageConfig = pages.find(function (page) { return page.id === currentPage; });
