@@ -31,7 +31,7 @@ Tiga panduan, satu tujuan: **memudahkan Anda mengoperasikan Fingerspot.io** — 
 
 Panduan utama aktivasi paket gratis UMKM, lengkap dengan sidebar daftar isi geser (hamburger) dan tata letak siap cetak.
 
-**[📖 Buka Panduan →](<cara_mudah_aktivasi_paket_umkm_fingerspot_fix (1).html>)**
+**[📖 Buka Panduan →](<aktivasi-free-paket-umkm.html>)**
 
 </td>
 <td width="33%" valign="top">
@@ -41,7 +41,7 @@ Panduan utama aktivasi paket gratis UMKM, lengkap dengan sidebar daftar isi gese
 
 Aktivasi perangkat absensi dengan Paket Bundling — pilih metode voucher bundling atau kuota perangkat sesuai kebutuhan.
 
-**[📖 Buka Panduan →](<aktivasi_bundling_v2 (2).html>)**
+**[📖 Buka Panduan →](<aktivasi-paket-bundling.html>)**
 
 </td>
 <td width="33%" valign="top">
@@ -51,7 +51,7 @@ Aktivasi perangkat absensi dengan Paket Bundling — pilih metode voucher bundli
 
 Daftarkan karyawan secara manual atau import dari Excel, lalu hubungkan ke perangkat absensi atau tanpa perangkat.
 
-**[📖 Buka Panduan →](<panduan_tambah_registrasi_karyawan_revisi_final_v7 (1).html>)**
+**[📖 Buka Panduan →](<tambah-dan-registrasi-karyawan.html>)**
 
 </td>
 </tr>
@@ -74,9 +74,9 @@ Daftarkan karyawan secara manual atau import dari Excel, lalu hubungkan ke peran
 ├── 📄 README.md                                              ← Anda di sini
 ├── 🌐 index.html                                             ← Halaman utama
 │
-├── 📘 cara_mudah_aktivasi_paket_umkm_fingerspot_fix (1).html ← Panduan Aktivasi UMKM
-├── 📗 aktivasi_bundling_v2 (2).html                          ← Panduan Aktivasi Bundling
-└── 📙 panduan_tambah_registrasi_karyawan_revisi_final_v7 (1).html ← Panduan Registrasi Karyawan
+├── 📘 aktivasi-free-paket-umkm.html ← Panduan Aktivasi UMKM
+├── 📗 aktivasi-paket-bundling.html                          ← Panduan Aktivasi Bundling
+└── 📙 tambah-dan-registrasi-karyawan.html ← Panduan Registrasi Karyawan
 
 <div align="center">
 💬 Butuh bantuan?

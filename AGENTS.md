@@ -8,8 +8,8 @@
 # Konteks Project
 
 Project ini berisi panduan pengguna Fingerspot.io (HTML mandiri):
-- `cara_mudah_aktivasi_paket_umkm_fingerspot_fix (1).html` — panduan UMKM (file utama, ada drawer sidebar)
-- `aktivasi_bundling_v2 (2).html` — panduan Paket Bundling
-- `panduan_tambah_registrasi_karyawan_revisi_final_v7 (1).html` — panduan tambah/registrasi karyawan
+- `aktivasi-free-paket-umkm.html` — panduan UMKM (file utama, ada drawer sidebar)
+- `aktivasi-paket-bundling.html` — panduan Paket Bundling
+- `tambah-dan-registrasi-karyawan.html` — panduan tambah/registrasi karyawan
 - `index.html` — landing page pusat panduan
 - Live di GitHub Pages: https://toriqayataalmukhorobin-del.github.io/
