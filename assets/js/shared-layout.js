@@ -79,6 +79,27 @@
       label: "Laporan Tidak Absensi",
       footerTitle: "Panduan Laporan Tidak Absensi Fingerspot.io",
     },
+    {
+      id: "unregistered-report",
+      menu: "Laporan",
+      href: "laporan-karyawan-belum-registrasi.html",
+      label: "Laporan Karyawan Belum Registrasi",
+      footerTitle: "Panduan Laporan Karyawan Belum Registrasi Fingerspot.io",
+    },
+    {
+      id: "attendance-report",
+      menu: "Laporan",
+      href: "laporan-kehadiran.html",
+      label: "Laporan Kehadiran",
+      footerTitle: "Panduan Laporan Kehadiran Fingerspot.io",
+    },
+    {
+      id: "attendance-detail-report",
+      menu: "Laporan",
+      href: "laporan-detail-kehadiran.html",
+      label: "Laporan Detail Kehadiran",
+      footerTitle: "Panduan Laporan Detail Kehadiran Fingerspot.io",
+    },
   ];
 
   var pageConfig = pages.find(function (page) { return page.id === currentPage; });

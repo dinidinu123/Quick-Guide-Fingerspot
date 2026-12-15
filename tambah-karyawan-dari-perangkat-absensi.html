@@ -2388,8 +2388,8 @@ main .step-card .step-explore {display:inline-block;width:fit-content;max-width:
     .quick-guide-header { display: none !important; }
   }
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/shared-layout.css?v=4">
 <link rel="stylesheet" href="assets/css/guide-background.css">
 <style>
 @media screen {
@@ -2889,6 +2889,71 @@ body.guide-shared-drawer-open{overflow:hidden}
     }
   }
 }
+
+@media screen {
+  :root {
+    --guide-text: #17212b;
+    --guide-heading: #15202a;
+    --guide-secondary: #596673;
+    --guide-accent: #0ea5e9;
+  }
+
+  body { color: var(--guide-text); }
+
+  main :is(.guide-reference-cover, .hero.cover-layout) :is(h1.guide-reference-title, #cover-title) {
+    color: var(--guide-heading);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+
+  main :is(.guide-reference-cover, .hero.cover-layout) h1:is(.guide-reference-title, #cover-title) span {
+    color: var(--guide-accent);
+  }
+
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-kicker, .kicker) {
+    color: #1976bd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .11em;
+  }
+
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-lead, .lead) {
+    max-width: 690px;
+    color: var(--guide-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  main .step-card :is(.step-head h2, .step-head h3, .step-heading h3, h3:first-of-type) {
+    color: var(--guide-heading);
+    font-size: clamp(20px, 2.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+  }
+
+  main .step-card p:not(.eyebrow),
+  #explore .explore-copy {
+    color: var(--guide-secondary);
+  }
+
+  .guide-shared-header .guide-action,
+  main .step-card .guide-action,
+  .document-toolbar .guide-action {
+    font-family: inherit;
+  }
+}
+
+@media screen {
+  html.guide-content-only main.mx-auto {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-inline: auto !important;
+  }
+}
 @media screen {
   body {
     background:
@@ -2936,11 +3001,6 @@ body.guide-shared-drawer-open{overflow:hidden}
 <p class="kicker">Fingerspot.io · Panduan Pengguna</p>
 <h1 id="cover-title">Tambah Karyawan<br> <span class="cover-title-accent">dari Perangkat Absensi</span></h1>
 <p class="lead">Panduan untuk memproses data karyawan baru yang berasal dari perangkat absensi di Fingerspot.io, melengkapi data karyawan, lalu mengajukan penambahannya.</p>
-<div aria-label="Ringkasan panduan" class="cover-summary">
-<div class="cover-summary-item"><span>4</span><strong>Langkah utama</strong></div>
-<div class="cover-summary-item"><span>1</span><strong>Notifikasi karyawan baru</strong></div>
-<div class="cover-summary-item"><span aria-hidden="true">✓</span><strong>Data diajukan untuk penambahan</strong></div>
-</div>
 <div class="cover-notice">
 <strong>Sebelum memulai</strong>
 <p>Pastikan data karyawan baru dari perangkat absensi sudah muncul di Fingerspot.io.</p>

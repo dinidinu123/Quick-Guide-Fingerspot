@@ -1794,8 +1794,8 @@
       @media print{.drawer,.drawer-overlay,.menu-button{display:none!important}}
       @media(prefers-reduced-motion:reduce){.drawer,.drawer-overlay{transition:none}}
     </style>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/shared-layout.css?v=4">
 <link rel="stylesheet" href="assets/css/guide-background.css"><style>
     .final-step { border:2px solid #86efac !important; background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 38%) !important; }
     #step-14 .final-badge { background:#22c55e !important; }
@@ -2291,6 +2291,71 @@ body.guide-shared-drawer-open{overflow:hidden}
     }
   }
 }
+
+@media screen {
+  :root {
+    --guide-text: #17212b;
+    --guide-heading: #15202a;
+    --guide-secondary: #596673;
+    --guide-accent: #0ea5e9;
+  }
+
+  body { color: var(--guide-text); }
+
+  main :is(.guide-reference-cover, .hero.cover-layout) :is(h1.guide-reference-title, #cover-title) {
+    color: var(--guide-heading);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+
+  main :is(.guide-reference-cover, .hero.cover-layout) h1:is(.guide-reference-title, #cover-title) span {
+    color: var(--guide-accent);
+  }
+
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-kicker, .kicker) {
+    color: #1976bd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .11em;
+  }
+
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-lead, .lead) {
+    max-width: 690px;
+    color: var(--guide-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  main .step-card :is(.step-head h2, .step-head h3, .step-heading h3, h3:first-of-type) {
+    color: var(--guide-heading);
+    font-size: clamp(20px, 2.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+  }
+
+  main .step-card p:not(.eyebrow),
+  #explore .explore-copy {
+    color: var(--guide-secondary);
+  }
+
+  .guide-shared-header .guide-action,
+  main .step-card .guide-action,
+  .document-toolbar .guide-action {
+    font-family: inherit;
+  }
+}
+
+@media screen {
+  html.guide-content-only main.mx-auto {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-inline: auto !important;
+  }
+}
 @media screen {
   body {
     background:
@@ -2407,20 +2472,6 @@ body.guide-shared-drawer-open{overflow:hidden}
               lalu integrasikan dengan WageConnect Lite, aplikasi penggajian
               gratis.
             </p>
-            <div class="benefit-grid guide-reference-summary">
-              <div class="benefit-item">
-                <div class="benefit-value">1</div>
-                <div class="benefit-label">Perangkat per akun</div>
-              </div>
-              <div class="benefit-item">
-                <div class="benefit-value">5</div>
-                <div class="benefit-label">Karyawan per akun</div>
-              </div>
-              <div class="benefit-item">
-                <div class="benefit-value">5</div>
-                <div class="benefit-label">Kuota MobilePro</div>
-              </div>
-            </div>
             <div class="notice guide-reference-notice">
               <strong>Sebelum memulai</strong> Paket UMKM berlaku untuk akun
               baru. Gunakan email dan nomor HP yang belum pernah terdaftar di
@@ -3584,11 +3635,6 @@ body.guide-shared-drawer-open{overflow:hidden}
             guide.querySelector(".guide-lead").textContent.trim(),
           ),
         );
-        const benefits = [...guide.querySelectorAll(".benefit-item")].map(
-          (item) =>
-            [...item.children].map((part) => part.textContent.trim()).join(" "),
-        );
-        header.append(element("p", "", benefits.join(" · ")));
         paper.append(header);
 
         const prep = element("section", "document-step");

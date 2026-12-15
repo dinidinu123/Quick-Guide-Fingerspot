@@ -2180,8 +2180,8 @@ body.document-open .scroll-top-button {display:none}
 @media(max-width:760px){.topbar-inner{flex-wrap:wrap}.guide-toolbar{justify-content:flex-start}.guide-action{font-size:13px}}
 @media print{.document-paper .document-shots img{max-height:75mm}.document-paper .document-step{break-inside:avoid;page-break-inside:avoid}.document-paper .document-shots figure{break-inside:avoid}.document-paper .document-copy .note{break-inside:avoid}.document-paper .document-step h2{break-after:avoid}}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/css/shared-layout.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/shared-layout.css?v=4">
 <link rel="stylesheet" href="assets/css/guide-background.css">
 <style>
     .instruction p.related-guide {
@@ -2677,6 +2677,71 @@ body.guide-shared-drawer-open{overflow:hidden}
     }
   }
 }
+
+@media screen {
+  :root {
+    --guide-text: #17212b;
+    --guide-heading: #15202a;
+    --guide-secondary: #596673;
+    --guide-accent: #0ea5e9;
+  }
+
+  body { color: var(--guide-text); }
+
+  main :is(.guide-reference-cover, .hero.cover-layout) :is(h1.guide-reference-title, #cover-title) {
+    color: var(--guide-heading);
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+  }
+
+  main :is(.guide-reference-cover, .hero.cover-layout) h1:is(.guide-reference-title, #cover-title) span {
+    color: var(--guide-accent);
+  }
+
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-kicker, .kicker) {
+    color: #1976bd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .11em;
+  }
+
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-lead, .lead) {
+    max-width: 690px;
+    color: var(--guide-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  main .step-card :is(.step-head h2, .step-head h3, .step-heading h3, h3:first-of-type) {
+    color: var(--guide-heading);
+    font-size: clamp(20px, 2.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.015em;
+  }
+
+  main .step-card p:not(.eyebrow),
+  #explore .explore-copy {
+    color: var(--guide-secondary);
+  }
+
+  .guide-shared-header .guide-action,
+  main .step-card .guide-action,
+  .document-toolbar .guide-action {
+    font-family: inherit;
+  }
+}
+
+@media screen {
+  html.guide-content-only main.mx-auto {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin-inline: auto !important;
+  }
+}
 @media screen {
   body {
     background:
@@ -2725,11 +2790,6 @@ body.guide-shared-drawer-open{overflow:hidden}
 <p class="kicker">Fingerspot.io · Panduan Pengguna</p>
 <h1 id="cover-title">Panduan Tambah<br/><span class="cover-title-accent">Perangkat Absensi</span></h1>
 <p class="lead">Tambahkan perangkat absensi, aktifkan garansi, lalu hubungkan perangkat ke Fingerspot.io hingga status koneksinya Online.</p>
-<div aria-label="Ringkasan panduan" class="cover-summary">
-<div class="cover-summary-item"><span>12</span><strong>Langkah panduan</strong></div>
-<div class="cover-summary-item"><span>1</span><strong>Aktivasi garansi</strong></div>
-<div class="cover-summary-item"><span>1</span><strong>Pengecekan koneksi</strong></div>
-</div>
 <div class="cover-notice"><strong>Sebelum memulai</strong><p>Siapkan akun Fingerspot.io, perangkat absensi, Nomor Seri atau Cloud ID, serta jaringan internet yang stabil.</p></div>
 </div>
 <div class="cover-flow cover-illustration">
@@ -2811,7 +2871,7 @@ body.guide-shared-drawer-open{overflow:hidden}
  function openExplore(index,button){trigger=button;dialog.showModal();showStep(index);}
  steps.forEach((step,index)=>{jump.add(new Option(`${step.number}. ${step.title}${step.optional?' (Opsional)':''}`,index));const button=el('button','guide-action step-explore','Buka di Mode Explore');button.type='button';button.addEventListener('click',()=>openExplore(index,button));step.host.append(button);});
  $('open-explore').addEventListener('click',e=>openExplore(0,e.currentTarget));$('close-explore').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>trigger?.focus({preventScroll:true}));back.addEventListener('click',()=>showStep(active-1));next.addEventListener('click',()=>active===steps.length-1?dialog.close():showStep(active+1));jump.addEventListener('change',()=>showStep(Number(jump.value)));dialog.addEventListener('keydown',e=>{if(e.target===jump)return;if(e.key==='ArrowLeft'&&active>0){e.preventDefault();showStep(active-1)}if(e.key==='ArrowRight'&&active<steps.length-1){e.preventDefault();showStep(active+1)}});
- function buildDocument(){if(paper.childElementCount)return;const header=el('header'),logo=new Image();logo.src=toolbar.querySelector('img').src;logo.alt='Fingerspot.io';const title=el('h1','','Panduan Tambah Perangkat Absensi');title.id='document-title';header.append(logo,title,el('p','',guide.querySelector('.lead').textContent.trim()));header.append(el('p','',[...guide.querySelectorAll('.cover-summary-item')].map(n=>[...n.children].map(c=>c.textContent.trim()).join(' ')).join(' · ')));paper.append(header);
+ function buildDocument(){if(paper.childElementCount)return;const header=el('header'),logo=new Image();logo.src=toolbar.querySelector('img').src;logo.alt='Fingerspot.io';const title=el('h1','','Panduan Tambah Perangkat Absensi');title.id='document-title';header.append(logo,title,el('p','',guide.querySelector('.lead').textContent.trim()));paper.append(header);
  const prep=el('section','document-step');prep.append(el('h2','','Sebelum memulai'),el('p','',guide.querySelector('.cover-notice p').textContent.trim()));for(const item of guide.querySelectorAll('.quick-prep article')){const p=el('p');p.append(el('strong','',item.querySelector('h3').textContent.trim()),' · ',item.querySelector('p').textContent.trim());prep.append(p);}paper.append(prep);
  for(const step of steps){const section=el('section','document-step'),h=el('h2');h.append(el('span','document-number',`${step.number}. `),step.title+(step.optional?' (Opsional)':''));const copy=el('div','document-copy');copy.append(...step.copy.map(cleanCopy));section.append(h,copy);if(step.images.length){const shots=el('div','document-shots');shots.append(...step.images.map(f=>figure(f)));section.append(shots);}paper.append(section);}}
  function showDocument(open){if(open)buildDocument();preview.hidden=!open;guide.inert=open;toolbar.inert=open;document.body.classList.toggle('document-open',open);if(open){preview.scrollTop=0;$('close-document').focus()}else $('open-document').focus({preventScroll:true});}
