@@ -956,3 +956,59 @@ body.guide-shared-drawer-open {
     }
   }
 }
+
+/* Motion and reading indicator from the UMKM reference. */
+@media screen {
+  .guide-reading-progress {
+    @apply pointer-events-none absolute [bottom:0] [left:0] w-full [height:3px] [transform-origin:left] [transform:scaleX(0)];
+    @apply [background:linear-gradient(to_right,#38bdf8,#2563eb)];
+  }
+
+  :is(.guide-shared-header, main, #explore, .document-toolbar) .guide-action {
+    @apply [transition:background-color_.2s_ease,border-color_.2s_ease,box-shadow_.2s_ease,transform_.2s_ease];
+  }
+
+  @media (hover: hover) {
+    :is(.guide-shared-header, main, #explore, .document-toolbar) .guide-action:hover:not(:disabled) {
+      @apply [transform:translateY(-2px)];
+    }
+  }
+
+  :is(.guide-shared-header, main, #explore, .document-toolbar) .guide-action:active:not(:disabled) {
+    @apply [transform:scale(.95)];
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.guide-reference-copy, .cover-copy) {
+      @apply [animation:guide-enter_.55s_cubic-bezier(.2,.7,.2,1)_both];
+    }
+    :is(.guide-reference-art, .cover-illustration) img {
+      @apply [animation:guide-enter_.65s_.08s_cubic-bezier(.2,.7,.2,1)_both];
+    }
+    .guide-in-view {
+      @apply [animation:guide-enter_.42s_cubic-bezier(.2,.7,.2,1)_both];
+    }
+    #explore[open], #tutorial-video-dialog[open] {
+      @apply [animation:guide-pop_.24s_ease-out_both];
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      @apply [scroll-behavior:auto]!;
+    }
+    *, *::before, *::after {
+      @apply [animation-duration:.01ms]! [transition-duration:.01ms]!;
+    }
+  }
+}
+
+@keyframes guide-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes guide-pop {
+  from { opacity: 0; scale: .98; }
+  to { opacity: 1; scale: 1; }
+}

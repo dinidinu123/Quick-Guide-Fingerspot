@@ -186,9 +186,9 @@ if(motionObserver&&!motionPreference.matches){
  }
 }
 if(!location.hash&&scrollY===0){
- for(const [index,target] of [...document.querySelectorAll('.hero h1, .hero .lead')].entries()){
-  playMotion(target,[{translate:'0 10px',opacity:.8},{translate:'0 0',opacity:1}],{delay:index*45});
- }
+ const frames=[{transform:'translateY(12px)',opacity:0},{transform:'translateY(0)',opacity:1}];
+ playMotion(document.querySelector('.hero-copy'),frames,{duration:550,easing:'cubic-bezier(.2,.7,.2,1)'});
+ playMotion(document.querySelector('.hero-illustration'),frames,{duration:650,delay:80,easing:'cubic-bezier(.2,.7,.2,1)'});
 }
 addEventListener('pageshow',event=>{if(event.persisted){draw({animate:false});}queueNavigation();});
 queueNavigation();

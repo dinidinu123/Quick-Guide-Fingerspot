@@ -1900,3 +1900,29 @@ body.drawer-open {
     @apply [border-left:1px_solid_#e4edf4];
   }
 }
+
+@media screen {
+  .tutorial-video-launch {
+    @apply fixed z-[60] flex items-center [gap:12px] [right:68px] [bottom:18px] [width:min(332px,calc(100vw-84px))] [padding:12px] [border:1px_solid_#dbe8f6] [border-radius:18px] [background:#fff] [color:#172338] [text-align:left] [font-family:inherit] [box-shadow:0_10px_30px_#122c5a26] cursor-pointer;
+    @apply [transition:transform_.2s_ease,box-shadow_.2s_ease];
+  }
+  .tutorial-video-launch:hover { @apply [transform:translateY(-4px)] [box-shadow:0_18px_40px_#122c5a36]; }
+  .tutorial-video-icon {
+    @apply grid [place-items:center] [width:48px] [height:48px] shrink-0 [border-radius:14px] [background:linear-gradient(145deg,#4daaff,#1764df)] [color:#fff];
+  }
+  .tutorial-video-launch small, .tutorial-video-launch strong, .tutorial-video-launch > span > span {
+    @apply block;
+  }
+  .tutorial-video-launch small { @apply [font-size:11px] [font-weight:800] [color:#1764df]; }
+  .tutorial-video-launch strong { @apply [font-size:15px]; }
+  .tutorial-video-launch > span > span { @apply [font-size:12px] [color:#64748b]; }
+  body.document-open .tutorial-video-launch { @apply hidden; }
+  #tutorial-video-dialog {
+    @apply fixed [inset:0] [margin:auto] [width:min(800px,calc(100%-24px))] [max-height:calc(100dvh-24px)] overflow-auto [padding:0] [border:1px_solid_#dce6f0] [border-radius:18px] [background:#fff] [color:#172338];
+  }
+  #tutorial-video-dialog::backdrop { @apply [background:#1723389c]; }
+  #tutorial-video-dialog header { @apply flex items-center [justify-content:space-between] [gap:12px] [padding:12px_16px]; }
+  #tutorial-video-dialog h2 { @apply [margin:0] [font-size:18px] [font-weight:800]; }
+  #tutorial-video-player { @apply block w-full [aspect-ratio:16/9] [background:#111827] object-contain; }
+  #tutorial-video-message { @apply [margin:0] [padding:12px_16px] [font-size:14px]; }
+}

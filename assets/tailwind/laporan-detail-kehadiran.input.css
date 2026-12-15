@@ -2024,6 +2024,105 @@ body > main {
   }
 }
 
+.completion-panel {
+  @apply [margin-top:28px];
+  @apply [padding:clamp(24px,_4vw,_48px)];
+  @apply [border-radius:28px];
+  @apply [background:linear-gradient(120deg,_#0ca6e8_0%,_#2051dc_100%)];
+  @apply [color:#fff];
+  @apply grid;
+  @apply [grid-template-columns:minmax(0,_1.05fr)_minmax(300px,_.8fr)];
+  @apply [gap:28px];
+  @apply [box-shadow:0_14px_32px_rgba(21,_72,_160,_.13)];
+}
+.completion-kicker {
+  @apply [margin:0_0_10px];
+  @apply [font-size:11px];
+  @apply [letter-spacing:.18em];
+  @apply [font-weight:900];
+  @apply [color:#d7f2ff];
+}
+.completion-main h2 {
+  @apply [font-size:clamp(25px,_3.3vw,_34px)];
+  @apply [line-height:1.2];
+  @apply [margin:0_0_16px];
+  @apply [color:#fff];
+  @apply [max-width:540px];
+}
+.completion-main>p:last-child {
+  @apply [font-size:14px];
+  @apply [line-height:1.8];
+  @apply [margin:0];
+  @apply [color:#f0f8ff];
+  @apply [max-width:560px];
+}
+.completion-main strong {
+  @apply [color:#fff];
+}
+.completion-side {
+  @apply grid;
+  @apply [gap:12px];
+  @apply [align-content:start];
+}
+.completion-box {
+  @apply [border:1px_solid_rgba(255,_255,_255,_.22)];
+  @apply [background:rgba(255,_255,_255,_.105)];
+  @apply [border-radius:17px];
+  @apply [padding:16px];
+}
+.completion-box h3 {
+  @apply [font-size:14px];
+  @apply [line-height:1.4];
+  @apply [margin:0_0_8px];
+  @apply [color:#fff];
+}
+.completion-box ul {
+  @apply [list-style:none];
+  @apply [padding:0];
+  @apply [margin:0];
+  @apply grid;
+  @apply [gap:3px];
+}
+.completion-box li {
+  @apply [font-size:13px];
+  @apply [line-height:1.5];
+  @apply [color:#f4f9ff];
+}
+.completion-box li:before {
+  @apply [content:"✓"];
+  @apply [font-weight:900];
+  @apply [margin-right:7px];
+  @apply [color:#b9f1ff];
+}
+.completion-box p {
+  @apply [font-size:13px];
+  @apply [line-height:1.6];
+  @apply [margin:0];
+  @apply [color:#f4f9ff];
+}
+@media(max-width:720px) {
+  .completion-panel {
+    @apply [grid-template-columns:1fr];
+    @apply [gap:20px];
+    @apply [border-radius:21px];
+    @apply [padding:24px];
+  }
+  .completion-main h2 {
+    @apply [font-size:27px];
+  }
+  .completion-side {
+    @apply [grid-template-columns:1fr];
+  }
+}
+@media print {
+  .completion-panel {
+    @apply [break-inside:avoid];
+    @apply [color:#fff]!;
+    @apply [-webkit-print-color-adjust:exact];
+    @apply [print-color-adjust:exact];
+  }
+}
+
 /* include shared-layout.input.css */
 /* include guide-background.input.css */
 @media screen {

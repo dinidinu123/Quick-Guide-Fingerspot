@@ -194,5 +194,54 @@
 
   document.body.insertBefore(header, main);
   document.documentElement.classList.add("guide-content-only");
+  var readingProgress = document.createElement("div");
+  readingProgress.className = "guide-reading-progress";
+  readingProgress.setAttribute("aria-hidden", "true");
+  header.appendChild(readingProgress);
+
+  var progressFrame;
+  function updateReadingProgress() {
+    progressFrame = undefined;
+    var distance = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+    readingProgress.style.transform = "scaleX(" + progress + ")";
+  }
+  function scheduleReadingProgress() {
+    if (progressFrame === undefined) progressFrame = requestAnimationFrame(updateReadingProgress);
+  }
+  window.addEventListener("scroll", scheduleReadingProgress, { passive: true });
+  window.addEventListener("resize", scheduleReadingProgress, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(scheduleReadingProgress).observe(main);
+  updateReadingProgress();
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("guide-in-view");
+        reveal.unobserve(entry.target);
+      });
+    }, { threshold: 0.03 });
+    main.querySelectorAll(".flow-panel,.quick-nav,.overview,.prep-grid,.quick-prep,.qr-intro,.step-card").forEach(function (section) {
+      reveal.observe(section);
+    });
+  }
+
+  var explore = document.getElementById("explore");
+  if (explore && "animate" in Element.prototype) {
+    explore.querySelectorAll(".explore-copy,.explore-shots,.explore-branches").forEach(function (area) {
+      var refresh;
+      new MutationObserver(function () {
+        if (!explore.open || reducedMotion.matches || !area.childElementCount) return;
+        if (refresh) refresh.cancel();
+        refresh = area.animate([
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(0)" }
+        ], { duration: 220, easing: "ease-out" });
+      }).observe(area, { childList: true });
+    });
+  }
+
   window.fingerspotSharedLayoutMounted = true;
 })();
