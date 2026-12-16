@@ -1007,22 +1007,6 @@ footer {
   @apply [font-size:12px];
   @apply [line-height:1.45];
 }
-.hero-copy .prep-note {
-  @apply [margin-top:18px];
-  @apply [padding:13px_14px];
-  @apply [border:0];
-  @apply [border-left:3px_solid_#f5a000];
-  @apply [border-radius:0];
-  @apply [background:#fff8eb];
-  @apply [color:#735526];
-  @apply [font-size:13px];
-  @apply [line-height:1.65];
-}
-.hero-copy .prep-note>strong {
-  @apply [display:inline];
-  @apply [color:#684817];
-  @apply [margin:0_4px_0_0];
-}
 @media (max-width: 760px) {
   .hero-copy .metrics {
     @apply [margin-top:16px];
@@ -1035,11 +1019,6 @@ footer {
   }
   .hero-copy .metric-label {
     @apply [font-size:10px];
-  }
-  .hero-copy .prep-note {
-    @apply [margin-top:14px];
-    @apply [padding:12px];
-    @apply [font-size:12px];
   }
 }
 @media (max-width: 380px) {
@@ -1729,10 +1708,6 @@ body:has(.explore-dialog[open]) {
 }
 .hero.cover-layout .cover-summary .benefit-label {
   @apply [color:#304257];
-}
-.hero.cover-layout .guide-reference-notice {
-  @apply [border-color:#079fe3];
-  @apply [background:#edf8fe];
 }
 .hero.cover-layout .guide-reference-art {
   @apply [background:#edf7fd];
