@@ -107,6 +107,20 @@
       label: "Pantau Lokasi Karyawan",
       footerTitle: "Panduan Pantau Lokasi Karyawan Fingerspot.io",
     },
+    {
+      id: "leave-request-report",
+      menu: "Laporan",
+      href: "laporan-pengajuan-izin.html",
+      label: "Laporan Pengajuan Izin",
+      footerTitle: "Panduan Laporan Pengajuan Izin Fingerspot.io",
+    },
+    {
+      id: "overtime-request-report",
+      menu: "Laporan",
+      href: "laporan-pengajuan-lembur.html",
+      label: "Laporan Pengajuan Lembur",
+      footerTitle: "Panduan Laporan Pengajuan Lembur Fingerspot.io",
+    },
   ];
 
   var pageConfig = pages.find(function (page) { return page.id === currentPage; });

@@ -14,7 +14,8 @@ source_dir = Path(__file__).resolve().parent
 root = source_dir.parent.parent
 css_dir = root / "assets" / "css"
 layout_source = root / "assets" / "js" / "shared-layout.js"
-shared_sources = {"shared-layout.input.css", "guide-background.input.css"}
+responsive_source = source_dir / "guide-responsive.input.css"
+shared_sources = {"shared-layout.input.css", "guide-background.input.css", responsive_source.name}
 inline = re.compile(rb'(<style id="compiled-guide-tailwind">).*?(</style>)', re.S)
 
 
@@ -54,11 +55,13 @@ def build(cli, check):
                 "/* source current page */",
                 "@source " + json.dumps(str(page)) + ";",
             )
+            html = page.read_bytes()
+            if b'id="guide-page-layout"' in html:
+                source += "\n" + responsive_source.read_text()
             input_file.write_text(source)
             css = compile_css(cli, input_file, output_file).strip()
             if b"</style" in css.lower():
                 raise ValueError(f"{page.name}: invalid inline CSS")
-            html = page.read_bytes()
             if b'id="guide-page-layout"' in html:
                 css += b"\n" + font
                 html, slots = re.subn(
