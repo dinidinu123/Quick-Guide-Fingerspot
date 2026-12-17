@@ -21,7 +21,7 @@
   }
   @media (min-width:901px) {
     html.guide-content-only {
-      @apply [--guide-card-padding:28px] [--guide-card-gap:24px] [--guide-nav-columns:4];
+      @apply [--guide-card-padding:28px] [--guide-card-gap:24px] [--guide-nav-columns:5];
     }
   }
 
@@ -30,16 +30,28 @@
   }
   html.guide-content-only main section:has(> .guide-steps-heading) :is(.flow-grid, .navlinks, .nav-grid) {
     @apply grid! [grid-template-columns:repeat(var(--guide-nav-columns),minmax(0,1fr))]!;
-    @apply [gap:8px]! [margin:16px_0_0]! [padding:0]! [border:0]!;
+    @apply [gap:0]! [margin:16px_0_0]! [padding:0_0_1px_1px]! [border:0]!;
   }
   html.guide-content-only main section:has(> .guide-steps-heading) :is(.flow-grid, .navlinks, .nav-grid) > a:not([hidden]) {
-    @apply flex! flex-col! justify-center! [align-items:flex-start]! [text-align:left]!;
-    @apply [grid-column:auto]! [min-width:0] [min-height:68px]! [gap:3px]!;
-    @apply [padding:10px_12px]! [border:1px_solid_#dce7f3]! [border-radius:12px]!;
-    @apply [background:#fff] [overflow-wrap:anywhere];
+    @apply flex! flex-col! justify-start! [align-items:flex-start]! [text-align:left]!;
+    @apply [grid-column:auto]! [min-width:0] [min-height:85px]! [gap:5px]!;
+    @apply [padding:14px]! [border:0]! [border-radius:0]!;
+    @apply [box-shadow:-1px_0_0_#d8e2ec,0_1px_0_#d8e2ec,inset_-1px_1px_0_#d8e2ec]!;
+    @apply [background:#fff]! [overflow-wrap:anywhere];
+  }
+  html.guide-content-only main section:has(> .guide-steps-heading) :is(.flow-grid, .navlinks, .nav-grid) > a:is(:hover, :focus-visible):not([hidden]) {
+    @apply [background:#edf8ff]! [box-shadow:inset_0_0_0_1px_#8fc4fc]!;
   }
   html.guide-content-only main section:has(> .guide-steps-heading) :is(.flow-grid, .navlinks, .nav-grid) > a[hidden] {
     @apply hidden!;
+  }
+  html.guide-content-only main section:has(> .guide-steps-heading) :is(.flow-grid, .navlinks, .nav-grid) > a > :is(.flow-no, span:first-child) {
+    @apply [background:transparent]! [color:#008cff]! [font-size:11px]! [font-weight:700]!;
+    @apply [display:block]! [padding:0]! [margin:0]! [width:auto]! [height:auto]!;
+  }
+  html.guide-content-only main section:has(> .guide-steps-heading) :is(.flow-grid, .navlinks, .nav-grid) > a > :is(.flow-name, strong) {
+    @apply [color:#243041]! [font-size:13px]! [font-weight:700]! [line-height:1.35]!;
+    @apply [padding:0]! [margin:0]!;
   }
   html.guide-content-only main :is(.guide-reference-grid, .hero.cover-layout) {
     @apply [grid-template-columns:minmax(0,1.04fr)_minmax(0,.96fr)]!;
