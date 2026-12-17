@@ -100,6 +100,13 @@
       label: "Laporan Detail Kehadiran",
       footerTitle: "Panduan Laporan Detail Kehadiran Fingerspot.io",
     },
+    {
+      id: "employee-location-report",
+      menu: "Laporan",
+      href: "pantau-lokasi-karyawan.html",
+      label: "Pantau Lokasi Karyawan",
+      footerTitle: "Panduan Pantau Lokasi Karyawan Fingerspot.io",
+    },
   ];
 
   var pageConfig = pages.find(function (page) { return page.id === currentPage; });

@@ -1012,3 +1012,30 @@ body.guide-shared-drawer-open {
   from { opacity: 0; scale: .98; }
   to { opacity: 1; scale: 1; }
 }
+
+/* Shared heading for the step navigation in every guide. */
+main .guide-steps-heading {
+  @apply [max-width:56rem];
+}
+main .guide-steps-heading .guide-steps-category {
+  @apply [margin:0] [font-size:12px] [line-height:18px] [font-weight:700];
+  @apply [letter-spacing:.11em] [text-transform:uppercase] [color:#1976bd];
+}
+main .guide-steps-heading h2 {
+  @apply [margin:8px_0_0] [font-size:24px] [line-height:32px] [font-weight:700];
+  @apply [letter-spacing:-.025em] [color:#0f172a];
+}
+main .guide-steps-heading .guide-steps-description {
+  @apply [margin:12px_0_0] [font-size:14px] [line-height:24px] [color:#475569];
+}
+main .guide-steps-heading .guide-steps-hint {
+  @apply [margin:8px_0_0] [font-size:14px] [line-height:24px] [color:#64748b];
+}
+@media (min-width:640px) {
+  main .guide-steps-heading h2 {
+    @apply [font-size:30px] [line-height:36px];
+  }
+  main .guide-steps-heading .guide-steps-description {
+    @apply [font-size:16px];
+  }
+}
