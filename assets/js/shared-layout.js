@@ -17,6 +17,20 @@
       footerTitle: "Panduan Aktivasi Paket Bundling Fingerspot.io",
     },
     {
+      id: "aktivasi-paket-mobilepro",
+      menu: "Aktivasi Paket",
+      href: "aktivasi-paket-mobilepro.html",
+      label: "Aktivasi Paket MobilePro",
+      footerTitle: "Aktivasi Paket MobilePro Fingerspot.io",
+    },
+    {
+      id: "pembelian-layanan-add-on",
+      menu: "Aktivasi Paket",
+      href: "pembelian-layanan-add-on.html",
+      label: "Pembelian Layanan Add-On",
+      footerTitle: "Pembelian Layanan Add-On Fingerspot.io",
+    },
+    {
       id: "employee",
       menu: "Karyawan",
       href: "tambah-dan-registrasi-karyawan.html",
@@ -36,6 +50,48 @@
       href: "tambah-pengguna-app-karyawan.html",
       label: "Tambah Pengguna App Karyawan",
       footerTitle: "Panduan Tambah Pengguna App Karyawan Fingerspot.io",
+    },
+    {
+      id: "absensi-tidak-ditampilkan",
+      menu: "Karyawan",
+      href: "absensi-tidak-ditampilkan.html",
+      label: "Tambah Karyawan ke Absensi Tidak Ditampilkan",
+      footerTitle: "Panduan Tambah Karyawan ke Absensi Tidak Ditampilkan Fingerspot.io",
+    },
+    {
+      id: "tambah-verifikasi-karyawan",
+      menu: "Karyawan",
+      href: "tambah-verifikasi-karyawan.html",
+      label: "Tambah Verifikasi Karyawan",
+      footerTitle: "Panduan Tambah Verifikasi Karyawan Fingerspot.io",
+    },
+    {
+      id: "tambah-atasan-lain",
+      menu: "Karyawan",
+      href: "tambah-atasan-lain.html",
+      label: "Tambah Atasan Lain",
+      footerTitle: "Panduan Tambah Atasan Lain Fingerspot.io",
+    },
+    {
+      id: "ubah-jadwal-karyawan",
+      menu: "Karyawan",
+      href: "ubah-jadwal-karyawan.html",
+      label: "Ubah Jadwal Karyawan",
+      footerTitle: "Panduan Ubah Jadwal Karyawan Fingerspot.io",
+    },
+    {
+      id: "tambah-admin-perangkat-absensi",
+      menu: "Kantor",
+      href: "tambah-admin-perangkat-absensi.html",
+      label: "Tambah Admin Perangkat Absensi",
+      footerTitle: "Panduan Tambah Admin Perangkat Absensi Fingerspot.io",
+    },
+    {
+      id: "karyawan-kerja-di-beberapa-kantor",
+      menu: "Karyawan",
+      href: "karyawan-kerja-di-beberapa-kantor.html",
+      label: "Karyawan Kerja di Beberapa Kantor",
+      footerTitle: "Panduan Karyawan Kerja di Beberapa Kantor Fingerspot.io",
     },
     {
       id: "device",
@@ -71,6 +127,13 @@
       href: "melihat-data-absensi-gps.html",
       label: "Melihat Data Absensi GPS",
       footerTitle: "Panduan Melihat Data Absensi GPS Fingerspot.io",
+    },
+    {
+      id: "absensi-gps-dan-pengelolaan-spot",
+      menu: "Absensi",
+      href: "absensi-gps-dan-pengelolaan-spot.html",
+      label: "Absensi GPS & Pengelolaan Spot",
+      footerTitle: "Absensi GPS & Pengelolaan Spot Fingerspot.io",
     },
     {
       id: "absence-report",
@@ -185,7 +248,7 @@
   }
   var pageTitle = document.createElement("span");
   pageTitle.className = "guide-shared-title";
-  pageTitle.textContent = title;
+  pageTitle.textContent = title.replace(/^Panduan\s+/i, "").replace(/\s*\|\s*Fingerspot\.io$/i, "");
   var actionGroup = document.createElement("div");
   actionGroup.className = "guide-shared-actions";
 

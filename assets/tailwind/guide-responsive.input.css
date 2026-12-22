@@ -61,8 +61,24 @@
       @apply [grid-template-columns:minmax(0,1fr)]!;
     }
   }
-  html.guide-content-only main :is(.guide-reference-copy, .cover-copy, .guide-reference-art, .cover-flow) {
+  html.guide-content-only main :is(.guide-reference-copy, .cover-copy, .guide-reference-art, .cover-flow.cover-illustration) {
     @apply [min-width:0] [padding:var(--guide-card-padding)]!;
+  }
+  html.guide-content-only main :is(.guide-reference-copy, .cover-copy) {
+    @apply justify-start!;
+  }
+  html.guide-content-only main :is(.guide-reference-art, .cover-flow.cover-illustration) {
+    @apply flex! flex-col! [align-items:center]! [justify-content:center]!;
+  }
+  html.guide-content-only main :is(.guide-reference-art, .cover-flow.cover-illustration) > :is(figure, .cover-art-card) {
+    @apply [width:fit-content]! [max-width:100%]! [height:auto]! [min-height:0]!;
+    @apply [aspect-ratio:auto]! [margin:0]! [padding:0]! [border:0]!;
+    @apply [background:transparent]! [box-shadow:none]!;
+  }
+  html.guide-content-only main :is(.guide-reference-art, .cover-flow.cover-illustration) img {
+    @apply block! [width:auto]! [height:auto]! [max-width:100%]!;
+    @apply [max-height:clamp(240px,34vw,360px)]! [aspect-ratio:auto]!;
+    @apply [margin:0_auto]! [border:0]! [background:transparent]! [box-shadow:none]! [object-fit:contain]!;
   }
   html.guide-content-only main .step-card:has(> .step-copy):has(> :is(.shot, .shot-group)),
   html.guide-content-only main .step-card > :is(.grid, .step-balanced-content):has(> :is(.shot, .shot-group, figure, div > figure)),
@@ -254,6 +270,44 @@ html #document-paper h2 {
   @media (max-width:639px) {
     html.guide-content-only main .guide-finish {
       @apply [border-radius:24px]!;
+    }
+  }
+}
+
+/* UMKM cover matches the supplied desktop reference. */
+@media screen {
+  html.guide-content-only main .umkm-cover .guide-reference-copy,
+  html.guide-content-only main .umkm-cover .guide-reference-art {
+    @apply [padding:clamp(24px,3.4vw,38px)]!;
+  }
+  html.guide-content-only main .umkm-cover .guide-reference-art {
+    @apply [justify-content:center]!;
+  }
+  html.guide-content-only main .umkm-cover .guide-reference-art > .umkm-cover-image {
+    @apply w-full! [max-width:450px]! [aspect-ratio:45/38]!;
+    @apply grid! [place-items:center]! [border:1px_solid_#e4edf4]!;
+    @apply [background:#fff]! [border-radius:16px]! [overflow:hidden]!;
+    @apply [box-shadow:0_12px_30px_#15344b12]!;
+  }
+  html.guide-content-only main .umkm-cover .umkm-cover-image img {
+    @apply w-full! [height:100%]! [max-height:100%]! [max-width:100%]!;
+    @apply [object-fit:contain]! [border-radius:0]!;
+  }
+  html.guide-content-only main .umkm-cover .guide-reference-summary {
+    @apply [margin-top:22px]!;
+  }
+  html.guide-content-only main .umkm-cover .guide-reference-summary .benefit-item {
+    @apply [min-height:68px]! [background:#f3f7fb]!;
+  }
+  html.guide-content-only main .umkm-cover .guide-reference-summary .benefit-item:first-child {
+    @apply [background:#eaf6ff]!;
+  }
+  html.guide-content-only main .umkm-cover .guide-reference-notice {
+    @apply [margin-top:16px]! [background:#eaf7fd]!;
+  }
+  @media (min-width:901px) {
+    html.guide-content-only main .umkm-cover .guide-reference-grid {
+      @apply [min-height:478px];
     }
   }
 }
