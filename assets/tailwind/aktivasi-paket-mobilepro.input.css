@@ -1931,3 +1931,26 @@ body > main {
   .addon-instructions figure, #explore .addon-row figure { @apply [min-width:0] [max-width:100%]; }
   html :is(main,#explore) :is([data-payment-source],[data-transfer-only],[data-mp-panel],.category-panel,[id*="pm-panel-"])[hidden] { @apply hidden!; }
 }
+
+/* Match the UMKM section labels and preparation note. */
+.guide-part-label {
+  color: #172338;
+  margin: 20px 0 8px;
+  font-weight: 800;
+}
+.mobilepro-prep {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5rem;
+}
+.mobilepro-prep a {
+  color: #07549f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

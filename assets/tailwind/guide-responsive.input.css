@@ -71,14 +71,28 @@
     @apply flex! flex-col! [align-items:center]! [justify-content:center]!;
   }
   html.guide-content-only main :is(.guide-reference-art, .cover-flow.cover-illustration) > :is(figure, .cover-art-card) {
-    @apply [width:fit-content]! [max-width:100%]! [height:auto]! [min-height:0]!;
+    @apply [width:100%]! [max-width:470px]! [height:auto]! [min-height:0]!;
     @apply [aspect-ratio:auto]! [margin:0]! [padding:0]! [border:0]!;
     @apply [background:transparent]! [box-shadow:none]!;
   }
   html.guide-content-only main :is(.guide-reference-art, .cover-flow.cover-illustration) img {
-    @apply block! [width:auto]! [height:auto]! [max-width:100%]!;
+    @apply block! w-full! [height:auto]! [max-width:100%]!;
     @apply [max-height:clamp(240px,34vw,360px)]! [aspect-ratio:auto]!;
     @apply [margin:0_auto]! [border:0]! [background:transparent]! [box-shadow:none]! [object-fit:contain]!;
+  }
+  html.guide-content-only main .guide-part-header {
+    @apply [border:1px_solid_#cfdfed]! [border-radius:20px]!;
+    @apply [padding:clamp(20px,4vw,38px)]!;
+    @apply [background:linear-gradient(135deg,_#e5f3ff_0%,_#f8fbff_65%,_#eef8f5_100%)]!;
+    @apply [box-shadow:0_8px_28px_rgba(15,_49,_78,_.05)]!;
+  }
+  html.guide-content-only main .guide-part-header h2 {
+    @apply [margin:8px_0_0]! [color:#172338]!;
+    @apply [font-size:clamp(22px,4vw,32px)]! [font-weight:800]!;
+    @apply [line-height:1.2]! [letter-spacing:-.025em]!;
+  }
+  html.guide-content-only main .guide-part-header p:not(.guide-kicker) {
+    @apply [margin:5px_0_0]! [color:#475569]!;
   }
   html.guide-content-only main .step-card:has(> .step-copy):has(> :is(.shot, .shot-group)),
   html.guide-content-only main .step-card > :is(.grid, .step-balanced-content):has(> :is(.shot, .shot-group, figure, div > figure)),

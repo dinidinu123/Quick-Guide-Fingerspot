@@ -63,7 +63,7 @@ def build(cli, check):
             if b"</style" in css.lower():
                 raise ValueError(f"{page.name}: invalid inline CSS")
             if b'id="guide-page-layout"' in html:
-                css += b"\n" + font
+                css += b"\n" + font + b"\n" + (source_dir / "guide-screen.css").read_bytes()
                 html, slots = re.subn(
                     rb'(<script id="guide-page-layout" data-page="[^"]+">).*?(</script>)',
                     lambda match: match[1] + layout + match[2],

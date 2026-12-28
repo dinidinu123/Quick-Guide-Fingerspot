@@ -1,0 +1,114 @@
+/* Shared screen styles for standalone guides and the guide viewer. */
+@media screen {
+  main .guide-image-frame, main .guide-image-frame img {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Only the UMKM poster needs a fixed canvas. Other illustrations
+     determine their own height from the source image. */
+  main .umkm-cover {
+    --cover-height: 478px;
+    --art-ratio: 45 / 38;
+    --art-inset: 6px;
+    --art-background: white;
+    --art-border: 1px solid #e4edf4;
+    --art-radius: 16px;
+    --art-shadow: 0 12px 30px #15344b12;
+  }
+  html main :is(.guide-reference-grid, .hero.cover-layout) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr) !important;
+    align-items: stretch;
+    gap: 0;
+    min-height: var(--cover-height, 0) !important;
+    height: auto;
+  }
+  html main :is(.guide-reference-cover, .hero.cover-layout) :is(.guide-reference-copy, .cover-copy, .guide-reference-art, .cover-illustration) {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    padding: clamp(18px, 3.4vw, 38px) !important;
+    overflow-wrap: anywhere;
+  }
+  html main :is(.guide-reference-cover, .hero.cover-layout) :is(.guide-reference-art, .cover-illustration) {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    background: linear-gradient(145deg, #f5fbff, #edf8fe);
+    border-left: 1px solid #e4edf4;
+  }
+  html main :is(.guide-reference-cover, .hero.cover-layout) :is(.guide-reference-art, .cover-illustration) > .guide-image-frame {
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100% !important;
+    max-width: 450px !important;
+    min-width: 0;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    margin: auto !important;
+    padding: 0 !important;
+    background: var(--art-background, transparent) !important;
+    border: var(--art-border, 0) !important;
+    border-radius: var(--art-radius, 0) !important;
+    box-shadow: var(--art-shadow, none) !important;
+  }
+  html main :is(.guide-reference-cover, .hero.cover-layout) :is(.guide-reference-art, .cover-illustration) > .guide-image-frame img {
+    box-sizing: border-box;
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: var(--art-ratio, auto) !important;
+    object-fit: contain !important;
+    object-position: center;
+    padding: var(--art-inset, 0);
+    border-radius: 0 !important;
+    transform: none;
+  }
+  html main section:not(.umkm-cover) .guide-image-frame img {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+  }
+  main :is(.guide-reference-copy, .cover-copy) h1,
+  main .step-card :is(h2, h3) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  main :is(.guide-reference-copy, .cover-copy) :is(.guide-reference-notice, .cover-notice) {
+    margin-top: 16px;
+    background: #eaf7fd;
+    line-height: 1.6;
+  }
+  main :is(.guide-reference-notice, .cover-notice) > strong:first-child {
+    display: block;
+    margin-bottom: 4px;
+  }
+  main .step-card .guide-action {
+    max-width: 100%;
+    min-height: 44px;
+    white-space: normal;
+  }
+  main .step-card[id] { scroll-margin-top: 96px; }
+  main :is(a, button):focus-visible {
+    outline: 3px solid #0879b9;
+    outline-offset: 3px;
+  }
+  @media (max-width: 900px) {
+    html main :is(.guide-reference-grid, .hero.cover-layout) {
+      grid-template-columns: minmax(0, 1fr) !important;
+      min-height: 0 !important;
+    }
+    html main :is(.guide-reference-cover, .hero.cover-layout) :is(.guide-reference-art, .cover-illustration) {
+      border-left: 0;
+      border-top: 1px solid #e4edf4;
+    }
+    main .step-card > .grid:has(.shot) {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+  }
+}
