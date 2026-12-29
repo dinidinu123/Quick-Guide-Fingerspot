@@ -266,6 +266,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
     }
   }
 }
+
+@media screen {
+  main header.step-intro {
+    background: transparent;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    text-align: left;
+    margin-block: 32px 24px;
+  }
+  main header.step-intro > .guide-kicker {
+    margin: 0;
+    color: #0284c7;
+    font: 700 12px/16px Inter, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  main header.step-intro > h2 {
+    margin: 8px 0 0;
+    color: #020617;
+    font: 900 clamp(24px, 4.7vw, 30px)/1.25 Inter, sans-serif;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+  main header.step-intro > p:not(.guide-kicker) {
+    margin: 12px 0 0;
+    max-width: 48rem;
+    color: #475569;
+    font: 400 14px/24px Inter, sans-serif;
+  }
+}
 </style>
 </head>
   <body class="bg-slate-100 text-slate-800 antialiased">
@@ -329,8 +360,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
         </div>
       </section>
       <section class="mt-10 space-y-7" aria-labelledby="report-steps">
-  <header class="guide-part-header"><p class="text-xs font-bold uppercase tracking-[.2em] text-sky-600 guide-kicker" style="font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#0284c7;margin:0">Langkah Laporan</p>
-<h2 id="report-steps" style="margin-top:8px">Langkah Laporan Pengajuan Lembur</h2><p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600" style="margin-top:12px;margin-left:0;margin-right:0;max-width:48rem;color:#475569;font-size:14px;line-height:24px">Ikuti semua langkah secara berurutan sampai laporan pengajuan lembur berhasil ditampilkan dan diunduh. Tampilan dapat sedikit berbeda mengikuti pembaruan sistem.</p></header>
+  <header class="step-intro"><p class="text-xs font-bold uppercase tracking-[.2em] text-sky-600 guide-kicker">Langkah Laporan</p>
+<h2 id="report-steps">Laporan Pengajuan Lembur</h2><p class="mt-3 max-w-3xl text-sm leading-6 text-slate-600">Ikuti semua langkah secara berurutan sampai laporan pengajuan lembur berhasil ditampilkan dan diunduh. Tampilan dapat sedikit berbeda mengikuti pembaruan sistem.</p></header>
 <article class="step-card rounded-4xl border border-slate-200 bg-white p-5 shadow-soft sm:p-7" id="langkah-1">
       <div class="grid gap-6 lg:grid-cols-[.36fr_.64fr] lg:items-start">
         <div>
@@ -592,6 +623,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
       href: "ubah-jadwal-karyawan.html",
       label: "Ubah Jadwal Karyawan",
       footerTitle: "Panduan Ubah Jadwal Karyawan Fingerspot.io",
+    },
+    {
+      id: "tambah-kantor",
+      menu: "Kantor",
+      href: "tambah-kantor.html",
+      label: "Tambah Kantor",
+      footerTitle: "Panduan Tambah Kantor Fingerspot.io",
     },
     {
       id: "tambah-admin-perangkat-absensi",

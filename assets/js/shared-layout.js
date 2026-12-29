@@ -80,6 +80,13 @@
       footerTitle: "Panduan Ubah Jadwal Karyawan Fingerspot.io",
     },
     {
+      id: "tambah-kantor",
+      menu: "Kantor",
+      href: "tambah-kantor.html",
+      label: "Tambah Kantor",
+      footerTitle: "Panduan Tambah Kantor Fingerspot.io",
+    },
+    {
       id: "tambah-admin-perangkat-absensi",
       menu: "Kantor",
       href: "tambah-admin-perangkat-absensi.html",
